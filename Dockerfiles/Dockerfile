@@ -166,7 +166,7 @@ RUN [\
 #    colcon build && \
 #    source install/setup.bash"\
 #    ]
-RUN apt-get install ros-noetic-sick-scan
+RUN apt-get install -y ros-noetic-sick-scan
 
 #
 # Get Sparkfun IMU
