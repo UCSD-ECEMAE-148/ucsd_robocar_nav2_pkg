@@ -201,7 +201,7 @@ RUN [\
 # Vesc
 #
 RUN apt-get update
-RUN pip3 install pyvesc
+RUN pip3 install git+https://github.com/LiamBindle/PyVESC
     
 
 #
