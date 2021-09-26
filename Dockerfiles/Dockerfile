@@ -88,9 +88,9 @@ RUN [\
 #
 # Get ucsd_robocar_sensor_pkg
 #
-WORKDIR /home/projects/actuator_ws/src
+WORKDIR /home/projects/sensor_ws/src
 RUN git clone https://gitlab.com/djnighti/ucsd_robocar_sensor_pkg.git
-WORKDIR /home/projects/actuator_ws
+WORKDIR /home/projects/sensor_ws
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -156,16 +156,17 @@ RUN [\
 #
 # Get SickTim5xx
 #
-WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
-RUN git clone https://github.com/SICKAG/sick_scan2.git
-WORKDIR /home/projects/sensor_ws/lidars/sicktim
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
-    ]
+#WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
+#RUN git clone https://github.com/SICKAG/sick_scan2.git
+#WORKDIR /home/projects/sensor_ws/lidars/sicktim
+#RUN [\
+#    "/bin/bash", \
+#    "-c", \
+#    "source /opt/ros/foxy/setup.bash && \
+#    colcon build && \
+#    source install/setup.bash"\
+#    ]
+RUN apt-get install ros-noetic-sick-scan
 
 #
 # Get Sparkfun IMU
