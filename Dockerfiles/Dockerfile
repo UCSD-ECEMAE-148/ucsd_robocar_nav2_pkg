@@ -23,9 +23,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # install ros1 packages
 #
 RUN apt-get update && apt-get install -y \
-      ros-noetic-hector-slam \
-      ros-noetic-scan-tools \
-      ros-noetic-map-server &&\
+        ros-noetic-rosbash \
+        ros-noetic-hector-slam \
+        ros-noetic-scan-tools \
+        ros-noetic-map-server &&\
     rm -rf /var/lib/apt/lists/*
 
 #
