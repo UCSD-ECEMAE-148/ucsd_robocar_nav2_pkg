@@ -102,7 +102,7 @@ RUN [\
 
 
 #
-# Get RPLidar
+# Get RPLidar --ROS2
 #
 WORKDIR /home/projects/sensor_ws/lidars/rplidar/src
 RUN git clone https://github.com/youngday/rplidar_ros2.git
@@ -117,7 +117,7 @@ RUN [\
 
 
 #
-# Get RS Bpearl
+# Get RS Bpearl --ROS2
 #
 WORKDIR /home/projects/sensor_ws/lidars/rslidar/src
 RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
@@ -140,7 +140,7 @@ RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
 
 
 #
-# Get livox
+# Get livox --ROS2
 #
 WORKDIR /home/projects/sensor_ws/lidars/livox/src
 RUN git clone https://github.com/Livox-SDK/livox_ros2_driver.git
@@ -155,7 +155,7 @@ RUN [\
 
 
 #
-# Get SickTim5xx
+# Get SickTim5xx --ROS
 #
 #WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
 #RUN git clone https://github.com/SICKAG/sick_scan2.git
@@ -169,18 +169,34 @@ RUN [\
 #    ]
 RUN apt-get install -y ros-noetic-sick-scan
 
+
 #
-# Get Sparkfun IMU
+# Get LD06 lidar --ROS2
+#
+WORKDIR /home/projects/sensor_ws/lidars/ld06/src
+RUN git clone https://github.com/linorobot/ldlidar.git
+WORKDIR /home/projects/sensor_ws/lidars/ld06
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    rosdep update && rosdep install --from-path src --ignore-src -y && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
+
+#
+# Get Sparkfun IMU --ROS
 #
 WORKDIR /home/projects/sensor_ws/imu/artemis/src
-RUN git clone https://github.com/klintan/ros2_track_imu.git
+RUN git clone https://github.com/ENSTABretagneRobotics/razor_imu_9dof.git
 WORKDIR /home/projects/sensor_ws/imu/artemis
 RUN [\
     "/bin/bash", \
     "-c", \
     "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
+    catkin_make && \
+    source devel/setup.bash"\
     ]
 
 
