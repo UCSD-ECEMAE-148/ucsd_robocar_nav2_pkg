@@ -157,17 +157,17 @@ RUN [\
 #
 # Get SickTim5xx --ROS
 #
-#WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
-#RUN git clone https://github.com/SICKAG/sick_scan2.git
-#WORKDIR /home/projects/sensor_ws/lidars/sicktim
-#RUN [\
-#    "/bin/bash", \
-#    "-c", \
-#    "source /opt/ros/foxy/setup.bash && \
-#    colcon build && \
-#    source install/setup.bash"\
-#    ]
-RUN apt-get install -y ros-noetic-sick-scan
+WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
+RUN git clone https://github.com/SICKAG/sick_scan2.git
+WORKDIR /home/projects/sensor_ws/lidars/sicktim
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
+#RUN apt-get install -y ros-noetic-sick-scan
 
 
 #
@@ -234,6 +234,20 @@ RUN pip3 install \
     groupadd -f -r gpio && \
     usermod -a -G gpio root
 
+
+#
+# Get ucsd_robocar_pkg
+#
+WORKDIR /home/projects/robocar_ws/src
+RUN git clone https://gitlab.com/djnighti/ucsd_robocar_pkg.git
+WORKDIR /home/projects/robocar_ws
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
 
 #
 # Source all builds
