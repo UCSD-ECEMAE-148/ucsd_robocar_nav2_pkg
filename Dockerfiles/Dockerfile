@@ -75,9 +75,9 @@ RUN mkdir -p /home/projects/actuator_ws/src
 #
 # Get ucsd_robocar_navigation_pkg
 #
-WORKDIR /home/projects/catkin_ws/src
+WORKDIR /home/projects/nav_ws/src
 RUN git clone https://gitlab.com/djnighti/ucsd_robocar_nav_pkg.git
-WORKDIR /home/projects/catkin_ws
+WORKDIR /home/projects/nav_ws
 RUN [\
     "/bin/bash", \
     "-c", \
