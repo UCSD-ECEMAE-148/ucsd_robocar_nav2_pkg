@@ -1,8 +1,4 @@
-# ucsd_robo_car_simple_ros
-
-<img src="ucsd_ros_logo.png">
-
-### A simple ROS package using OpenCV on a 1/10 RC car chassis with ackerman steering that can detect and track road lines or lanes in a driver-less mode. 
+# ucsd_robocar_nav_pkg 
 
 <div>
 
