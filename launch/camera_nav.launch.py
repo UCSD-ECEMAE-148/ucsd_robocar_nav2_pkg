@@ -11,7 +11,6 @@ import yaml
 
 
 def generate_launch_description():
-    def generate_launch_description():
     nav_package = 'ucsd_robocar_nav_pkg'
     all_components_launch = 'all_components.launch.py'
     ld_node_name = 'camera_navigation.launch.py'
@@ -25,6 +24,7 @@ def generate_launch_description():
                     all_components_launch)
             )
         )
+
     config = os.path.join(
         get_package_share_directory(nav_package),
         'config',
@@ -42,5 +42,6 @@ def generate_launch_description():
 
 
     ld.add_action(components_launch)
-    ld.add_action(nav_launch)
+    ld.add_action(lane_detection_node)
+    ld.add_action(lane_guidance_node)
     return ld
