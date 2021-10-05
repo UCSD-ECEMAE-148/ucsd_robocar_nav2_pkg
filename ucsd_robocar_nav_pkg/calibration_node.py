@@ -17,7 +17,7 @@ LG_NODE_NAME = 'lane_guidance_node'
 LD_NODE_NAME = 'lane_detection_node'
 
 # Topics subscribed/published to in this program
-CAMERA_TOPIC_NAME = '/camera_pkg/display_mjpeg'
+CAMERA_TOPIC_NAME = '/camera_rgb'
 STEERING_TOPIC_NAME = '/steering'
 THROTTLE_TOPIC_NAME = '/throttle'
 
