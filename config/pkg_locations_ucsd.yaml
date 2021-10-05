@@ -1,15 +1,24 @@
+# param: ['package', 'launch_file', ['topics_published']]
 # Lidars
-sick : ['ucsd_robocar_sensor_pkg', 'lidar_sicktim.launch.py']
-livox : ['ucsd_robocar_sensor_pkg','lidar_livox.launch.py']
-bpearl : ['ucsd_robocar_sensor_pkg','lidar_bpearl.launch.py']
-rp_lidar : ['ucsd_robocar_sensor_pkg', 'lidar_rp.launch.py']
-ld06 : ['ucsd_robocar_sensor_pkg','lidar_ld06.launch.py']
+sick : ['ucsd_robocar_sensor_pkg', 'lidar_sicktim.launch.py', ['scan']]
+livox : ['ucsd_robocar_sensor_pkg','lidar_livox.launch.py', ['scan']]
+bpearl : ['ucsd_robocar_sensor_pkg','lidar_bpearl.launch.py', ['scan']]
+rp_lidar : ['ucsd_robocar_sensor_pkg', 'lidar_rp.launch.py', ['scan']]
+ld06 : ['ucsd_robocar_sensor_pkg','lidar_ld06.launch.py', ['scan']]
+
 # IMU
-artemis: ['ucsd_robocar_sensor_pkg', 'razor-pub.launch']
+artemis: ['ucsd_robocar_sensor_pkg', 'razor-pub.launch', ['imu']]
+
 # GPS
-ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py']
+ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py', ['gps_topic_name']]
+
+# Cameras
+intel455: ['ucsd_robocar_sensor_pkg', 'camera_intel455.launch.py', ['/camera/color/image_raw', '/camera/depth/image_rect_raw', '/camera/aligned_depth_to_color/color/points']]
+
 # Actuators
-vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py']
-adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py']
-esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py']
-stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py']
+vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py', ['vesc_steering','vesc_rpm_request']]
+adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py', ['/steering', '/throttle']]
+esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py', ['/steering', '/throttle']]
+stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py', ['/steering', '/throttle']]
+
+
