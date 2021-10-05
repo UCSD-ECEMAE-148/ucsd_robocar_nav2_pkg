@@ -10,7 +10,7 @@ import numpy as np
 NODE_NAME = 'lane_detection_node'
 
 # Topics subcribed/published to in this program
-CAMERA_TOPIC_NAME = '/camera_pkg/display_mjpeg'
+CAMERA_TOPIC_NAME = '/camera/color/image_raw'
 CENTROID_TOPIC_NAME = '/centroid'
 
 
