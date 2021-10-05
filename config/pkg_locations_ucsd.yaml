@@ -1,0 +1,15 @@
+# Lidars
+sick : ['ucsd_robocar_sensor_pkg', 'lidar_sicktim.launch.py']
+livox : ['ucsd_robocar_sensor_pkg','lidar_livox.launch.py']
+bpearl : ['ucsd_robocar_sensor_pkg','lidar_bpearl.launch.py']
+rp_lidar : ['ucsd_robocar_sensor_pkg', 'lidar_rp.launch.py']
+ld06 : ['ucsd_robocar_sensor_pkg','lidar_ld06.launch.py']
+# IMU
+artemis: ['ucsd_robocar_sensor_pkg', 'razor-pub.launch']
+# GPS
+ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py']
+# Actuators
+vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py']
+adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py']
+esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py']
+stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py']
