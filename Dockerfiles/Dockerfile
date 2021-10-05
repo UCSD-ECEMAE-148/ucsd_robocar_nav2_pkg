@@ -60,7 +60,7 @@ RUN mkdir -p /home/projects/sensor_ws/lidars/sicktim/src
 
 # Camera stack
 RUN mkdir -p /home/projects/sensor_ws/cameras/zed/src
-RUN mkdir -p /home/projects/sensor_ws/cameras/intel/src
+RUN mkdir -p /home/projects/sensor_ws/cameras/intelD455/src
 RUN mkdir -p /home/projects/sensor_ws/cameras/oakd/src
 
 # IMU stack
@@ -85,6 +85,7 @@ RUN [\
     colcon build && \
     source install/setup.bash"\
     ]
+
 
 #
 # Get ucsd_robocar_sensor_pkg
@@ -155,7 +156,7 @@ RUN [\
 
 
 #
-# Get SickTim5xx --ROS
+# Get SickTim5xx --ROS2
 #
 WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
 RUN git clone https://github.com/SICKAG/sick_scan2.git
@@ -194,11 +195,38 @@ WORKDIR /home/projects/sensor_ws/imu/artemis
 RUN [\
     "/bin/bash", \
     "-c", \
-    "source /opt/ros/foxy/setup.bash && \
+    "source /opt/ros/noetic/setup.bash && \
     catkin_make && \
     source devel/setup.bash"\
     ]
 
+#
+# Get Intel D455 --ROS2
+#
+WORKDIR /home/projects/sensor_ws/cameras/intelD455/src
+RUN git clone https://github.com/intel/ros2_intel_realsense.git
+WORKDIR /home/projects/sensor_ws/cameras/intelD455
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
+
+#
+# Get OAK-D --ROS2
+#
+WORKDIR /home/projects/sensor_ws/cameras/oak/src
+RUN git clone https://github.com/tiiuae/depthai_ctrl.git
+WORKDIR /home/projects/sensor_ws/cameras/oak
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
 
 
 #
