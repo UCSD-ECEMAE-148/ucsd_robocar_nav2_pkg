@@ -9,48 +9,21 @@ from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 import yaml
 
-car_parameter_input_path = str(os.path.dirname(__file__) + '/car_config.yaml')
-packages_info_path = str(os.path.dirname(__file__) + '/pkg_locations.yaml')
 
-def update_parameters(car_parameter_input_path):
-        with open(car_parameter_input_path, "r") as file:
-            car_inputs = yaml.load(file, Loader=yaml.FullLoader)
-            my_car_inputs = {}
-            for key in car_inputs:
-                value = car_inputs[key]
-                if value==1:
-                    my_car_inputs[key] = value
-            return my_car_inputs
+def generate_launch_description():
+    def generate_launch_description():
+    some_package = 'ucsd_robocar_nav_pkg'
+    some_launch = 'all_components.launch.py'
 
-
-def update_packages(packages_info_path):
-    with open(packages_info_path, "r") as file:
-            packages_dict = yaml.load(file, Loader=yaml.FullLoader)
-            car_inputs_dict = update_parameters(car_parameter_input_path)
-            my_packages = {}
-            for key in packages_dict:
-                value = packages_dict[key]
-                if key in car_inputs_dict:
-                    my_packages[key] = value
-            return my_packages
-
-
-def generate_a_launch_description(some_package, some_launch):
     ld = LaunchDescription()
-    _launch = IncludeLaunchDescription(
+    counter_launch = IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(
                     get_package_share_directory(some_package),
                     some_launch)
             )
         )
-    ld.add_action(_launch)
+    ld.add_action(counter_launch)
     return ld
 
-def generate_launch_description():
-    my_packages_dict = update_packages(packages_info_path)
-    for key in my_packages_dict:
-        pkg_name = my_packages_dict[key][0]
-        launch_name = my_packages_dict[key][1]
-        ld = generate_a_launch_description(pkg_name, launch_name)
     return ld
