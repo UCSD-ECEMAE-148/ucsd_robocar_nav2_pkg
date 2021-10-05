@@ -40,7 +40,8 @@ class PathPlanner(Node):
             f'\nno_error_throttle: {self.no_error_throttle}'
             f'\nerror_throttle: {self.error_throttle}'
             f'\nerror_threshold: {self.error_threshold}'
-            f'\nzero_throttle: {self.zero_throttle})
+            f'\nzero_throttle: {self.zero_throttle}
+        )
 
     def controller(self, data):
         try:
