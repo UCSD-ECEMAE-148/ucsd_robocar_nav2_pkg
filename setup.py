@@ -23,6 +23,9 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'calibration_node = ucsd_robocar_nav_pkg.calibration_node:main',
+            'lane_detection_node = ucsd_robocar_nav_pkg.lane_detection_node:main',
+            'lane_guidance_node = ucsd_robocar_nav_pkg.lane_guidance_node:main'
         ],
     },
 )
