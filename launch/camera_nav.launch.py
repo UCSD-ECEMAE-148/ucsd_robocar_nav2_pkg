@@ -12,18 +12,35 @@ import yaml
 
 def generate_launch_description():
     def generate_launch_description():
-    some_package = 'ucsd_robocar_nav_pkg'
-    some_launch = 'all_components.launch.py'
+    nav_package = 'ucsd_robocar_nav_pkg'
+    all_components_launch = 'all_components.launch.py'
+    ld_node_name = 'camera_navigation.launch.py'
+    lg_node_name = 'camera_navigation.launch.py'
 
     ld = LaunchDescription()
-    counter_launch = IncludeLaunchDescription(
+    components_launch = IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(
-                    get_package_share_directory(some_package),
-                    some_launch)
+                    get_package_share_directory(nav_package),
+                    all_components_launch)
             )
         )
-    ld.add_action(counter_launch)
-    return ld
+    config = os.path.join(
+        get_package_share_directory(nav_package),
+        'config',
+        'ros_racer_calibration.yaml')
 
+    lane_detection_node = Node(
+        package=nav_package,
+        executable=ld_node_name,
+        parameters=[config])
+
+    lane_guidance_node = Node(
+        package=nav_package,
+        executable=lg_node_name,
+        parameters=[config])
+
+
+    ld.add_action(components_launch)
+    ld.add_action(nav_launch)
     return ld
