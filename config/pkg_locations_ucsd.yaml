@@ -16,7 +16,7 @@ ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py', 'gps',['gps_topic_name']]
 intel455: ['ucsd_robocar_sensor_pkg', 'camera_intel455.launch.py', 'camera', ['/camera/color/image_raw', '/camera/depth/image_rect_raw', '/camera/aligned_depth_to_color/color/points']]
 
 # Actuators
-vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py','motor', ['vesc_steering','vesc_rpm_request']]
+vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py','motor', ['/steering', '/throttle']]
 adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py','motor', ['/steering', '/throttle']]
 esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py','motor', ['/steering', '/throttle']]
 stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py','motor', ['/steering', '/throttle']]
