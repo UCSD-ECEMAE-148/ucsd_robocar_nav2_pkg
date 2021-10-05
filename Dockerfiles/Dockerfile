@@ -16,6 +16,7 @@ WORKDIR /
 # install ros2 packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-desktop=0.9.2-1* \
+    ros-foxy-ros1-bridge \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -24,6 +25,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 #
 RUN apt-get update && apt-get install -y \
         ros-noetic-rosbash \
+        ros-noetic-navigation \ 
         ros-noetic-hector-slam \
         ros-noetic-scan-tools \
         ros-noetic-map-server &&\
