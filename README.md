@@ -97,10 +97,10 @@ Associated file: **ros_racer_calibration.yaml**
 Associated file: **lane_detection.py**
 
 Associated Topics:
-- Subscribes to the [camera](#camera) topic
+- Subscribes to the [**camera**](#camera) topic
 - Publishes to the [**centroid**](#centroid) topic
 
-This node subscribes from the [camera](#camera) topic and uses opencv to identify line
+This node subscribes from the [**camera**](#camera) topic and uses opencv to identify line
 information from the image, and publish the information of the lines centroid to the [**centroid**](#centroid). 
 
 The color scheme is defined as follows:
@@ -122,11 +122,11 @@ Associated file: **lane_guidance.py**
 
 Associated Topics:
 - Subscribes to the [**centroid**](#centroid) topic
-- Publishes to the [steering](#steering) and [throttle](#throttle) topics
+- Publishes to the [**steering**](#steering) and [**throttle**](#throttle) topics
 
 This node subscribes to the centroid topic, calculates the throttle and steering
 based on the centroid value, and then publish them to their corresponding topics.
-Throttle is based on error threshold specified in the [camera navigation calibration](#camera-navigation-calibration-launch)
+Throttle is based on error threshold specified in the [**camera navigation calibration**](#camera-navigation-calibration-launch)
 
 | Error Threshold State| Throttle Response |
 | ------ | ------ |
@@ -146,7 +146,7 @@ Associated file: **calibration_node.py**
 
 Associated Topics:
 - Subscribes to the [**centroid**](#centroid) topic
-- Publishes to the [steering](#steering) and [throttle](#throttle) topics
+- Publishes to the [**steering**](#steering) and [**throttle**](#throttle) topics
 
 
 **These values are saved automatically to a configuration file, so just press** `control-c` **when the car is calibrated.**
@@ -222,7 +222,7 @@ More morphological transfromations and examples can be found <a href="https://do
 
 Associated file: **all_components.launch.py**
 
-This file will launch all the sensors and actuators specified in [car_config](#car_config)
+This file will launch all the sensors and actuators specified in [**car_config**](#car_config)
 
 `ros2 launch ucsd_robocar_navigation_pkg all_components.launch.py`
 
@@ -230,7 +230,7 @@ This file will launch all the sensors and actuators specified in [car_config](#c
 
 Associated file: **ros_racer_calibration_launch.launch**
 
-This file will launch [calibration_node](#calibration_node) and [all components](#all_components_launch_py)
+This file will launch [**calibration_node**](#calibration_node) and [**all components**](#all_components_launch_py)
 
 `ros2 launch ucsd_robocar_navigation_pkg camera_nav_calibration.launch.py`
 
@@ -238,7 +238,7 @@ This file will launch [calibration_node](#calibration_node) and [all components]
 
 Associated file: **ros_racer_calibration_launch.launch**
 
-This file will launch [all components](#all_components_launch_py), [**lane_detection_node**](#lane_detection_node), [**lane_guidance_node**](#lane_guidance_node) and load the parameters determined using [ros_racer_calibration_node](#ros_racer_calibration_node)
+This file will launch [**all components**](#all_components_launch_py), [**lane_detection_node**](#lane_detection_node), [**lane_guidance_node**](#lane_guidance_node) and load the parameters determined using [**ros_racer_calibration_node**](#ros_racer_calibration_node)
 
 **Before launching, please calibrate the robot first while on the stand!**
 
@@ -266,7 +266,7 @@ For help with using ROS in the terminal and in console scripts, check out these 
 
 #### **Camera not working** 
 
-If while running [calibration_node](#calibration_node),[camera navigation calibration](#camera-navigation-calibration-launch) or [camera navigation](#camera_nav_launch_py) and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
+If while running [**calibration_node**](#calibration_node),[**camera navigation calibration**](#camera-navigation-calibration-launch) or [**camera navigation**](#camera_nav_launch_py) and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
 
 1. Make sure camera is plugged in all the way into its USB socket
 1. See if image feed is coming through in another application like cheese. (Enter `cheese` into terminal window)
@@ -278,14 +278,14 @@ If the camera is still not working after trying the procedure above, then it cou
 
 #### **Throttle and steering not working** 
 
-If while running [calibration_node](#calibration_node),[camera navigation calibration](#camera-navigation-calibration-launch) or [camera navigation](#camera_nav_launch_py) and the throttle and/or steering are unresponsive, then follow the procedure below to potentially resolve the issue.
+If while running [**calibration_node**](#calibration_node),[**camera navigation calibration**](#camera-navigation-calibration-launch) or [**camera navigation**](#camera_nav_launch_py) and the throttle and/or steering are unresponsive, then follow the procedure below to potentially resolve the issue.
 
 1. Make sure ESC is turned on
 1. Make sure battery is plugged in
 1. Make sure battery has a charge
 1. Make sure servo and ESC wires are plugged into the pwm board into the correct channels correctly
 1. Check to see if the steering and throttle topics are publishing data `ros2 topic echo /steering` and `ros2 topic echo /throttle`
-1. Verify that the throttle values found in [calibration_node](#calibration_node) were loaded properly when running [camera navigation](#camera_nav_launch_py) (Values will be printed to the terminal first when running the launch file) 
+1. Verify that the throttle values found in [**calibration_node**](#calibration_node) were loaded properly when running [**camera navigation**](#camera_nav_launch_py) (Values will be printed to the terminal first when running the launch file) 
 1. Restart ROS2 daemon  `ros2 daemon stop` then `ros2 daemon start`
 1. Reboot if none of the above worked and try again `sudo reboot now`
 
