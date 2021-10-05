@@ -250,12 +250,12 @@ This file will launch [all components](#all_components_launch_py), [**lane_detec
 
 </div>
 
-#### ROS Guide Book
+#### ROS1&2 Guide Books
 
 For help with using ROS in the terminal and in console scripts, check out these google docs below to see tables of ROS commands and plenty of examples of using ROS in console scripts.
 
--<a href="https://docs.google.com/document/d/1u7XS7B-Rl_emK3kVKEfc0MxHtwXGYHf5HfLlnX8Ydiw/edit?usp=sharing" >ROS1</a>
--<a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >ROS2</a>
+- <a href="https://docs.google.com/document/d/1u7XS7B-Rl_emK3kVKEfc0MxHtwXGYHf5HfLlnX8Ydiw/edit?usp=sharing" >ROS1</a>
+- <a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >ROS2</a>
 
 
 <div align="center">
