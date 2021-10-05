@@ -238,7 +238,7 @@ This file will launch [**calibration_node**](#calibration_node) and [**all compo
 
 Associated file: **ros_racer_calibration_launch.launch**
 
-This file will launch [**all components**](#all_components_launch_py), [**lane_detection_node**](#lane_detection_node), [**lane_guidance_node**](#lane_guidance_node) and load the parameters determined using [**ros_racer_calibration_node**](#ros_racer_calibration_node)
+This file will launch [**all components**](#all_components_launch_py), [**lane_detection_node**](#lane_detection_node), [**lane_guidance_node**](#lane_guidance_node) and load the parameters determined using the [calibration_node](#calibration_node)
 
 **Before launching, please calibrate the robot first while on the stand!**
 
