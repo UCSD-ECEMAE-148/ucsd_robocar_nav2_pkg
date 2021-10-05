@@ -103,7 +103,7 @@ cv2.createTrackbar('Throttle_mode', 'sliders', zero_throttle_mode, error_throttl
 cv2.createTrackbar('Throttle_value', 'sliders', throttle_neutral, throttle_forward, callback)
 
 
-class DeepRacerCalibration(Node):
+class Calibration(Node):
     def __init__(self):
         super().__init__(CALIBRATION_NODE_NAME)
         self.steering_publisher = self.create_publisher(Float32, STEERING_TOPIC_NAME, 10)
@@ -345,7 +345,7 @@ class DeepRacerCalibration(Node):
 
 def main(args=None):
     rclpy.init(args=args)
-    CAL_publisher = DeepRacerCalibration()
+    CAL_publisher = Calibration()
     try:
         rclpy.spin(CAL_publisher)
         CAL_publisher.destroy_node()
