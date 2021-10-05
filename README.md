@@ -269,6 +269,7 @@ For help with using ROS in the terminal and in console scripts, check out these 
 If while running [**calibration_node**](#calibration_node),[**camera navigation calibration**](#camera-navigation-calibration-launch) or [**camera navigation**](#camera_nav_launch_py) and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
 
 1. Make sure camera is plugged in all the way into its USB socket
+1. verify x-11 forwarding was setup `xclock` should result in an analog clocking popping up
 1. See if image feed is coming through in another application like cheese. (Enter `cheese` into terminal window)
 1. Check to see if the camera topic is publishing data `ros2 topic echo /camera/color/image_raw`
 1. Restart ROS2 daemon  `ros2 daemon stop` then `ros2 daemon start`
