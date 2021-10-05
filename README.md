@@ -29,8 +29,6 @@
   - [**Troubleshooting**](#troubleshooting)
     - [Camera not working](#camera-not-working)
     - [Throttle and steering not working](#throttle-and-steering-not-working)
-    - [Error With CV_Bridge Conversion From Image Message To OpenCV Image](#error-with-cv_bridge-conversion-from-image-message-to-opencv-image)
-    - [ROS Version Is Not Compatible with Python3](#ros-version-is-not-compatible-with-python3)
   - [**Demonstration videos**](#demonstration-videos)
     - [Lane detection example with yellow filter](#lane-detection-example-with-yellow-filter)
     - [Blue color detection](#blue-color-detection)
@@ -254,7 +252,10 @@ This file will launch [all components](#all_components_launch_py), [**lane_detec
 
 #### ROS Guide Book
 
-For help with using ROS in the terminal and in console scripts, check out this google doc <a href="https://docs.google.com/document/d/1u7XS7B-Rl_emK3kVKEfc0MxHtwXGYHf5HfLlnX8Ydiw/edit?usp=sharing" >here</a> to see tables of ROS commands and plenty of examples of using ROS in console scripts.
+For help with using ROS in the terminal and in console scripts, check out these google docs below to see tables of ROS commands and plenty of examples of using ROS in console scripts.
+
+-<a href="https://docs.google.com/document/d/1u7XS7B-Rl_emK3kVKEfc0MxHtwXGYHf5HfLlnX8Ydiw/edit?usp=sharing" >ROS1</a>
+-<a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >ROS2</a>
 
 
 <div align="center">
@@ -265,42 +266,31 @@ For help with using ROS in the terminal and in console scripts, check out this g
 
 #### **Camera not working** 
 
-If while running [deepracer_calibration_node](#deepracer_calibration_node) or [aws_rosracer.launch](#aws_rosracerlaunch) and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
+If while running [calibration_node](#calibration_node),[camera navigation calibration](#camera-navigation-calibration-launch) or [camera navigation](#camera_nav_launch_py) and if the cv2 windows do not open, then follow the procedure below to potentially resolve the issue.
 
 1. Make sure camera is plugged in all the way into its USB socket
 1. See if image feed is coming through in another application like cheese. (Enter `cheese` into terminal window)
-1. Check to see if the camera topic is publishing data `rostopic echo /camera_rgb`
-1. Restart ROS core 
+1. Check to see if the camera topic is publishing data `ros2 topic echo /camera/color/image_raw`
+1. Restart ROS2 daemon  `ros2 daemon stop` then `ros2 daemon start`
 1. Reboot if none of the above worked and try again `sudo reboot now`
 
 If the camera is still not working after trying the procedure above, then it could be a hardware issue. (Did the car crash?)
 
 #### **Throttle and steering not working** 
 
-If while running [ros_racer_calibration_node](#ros_racer_calibration_node) or [ros racer launch](#ros racer launch) and the throttle and steering are unresponsive, then follow the procedure below to potentially resolve the issue.
+If while running [calibration_node](#calibration_node),[camera navigation calibration](#camera-navigation-calibration-launch) or [camera navigation](#camera_nav_launch_py) and the throttle and/or steering are unresponsive, then follow the procedure below to potentially resolve the issue.
 
 1. Make sure ESC is turned on
 1. Make sure battery is plugged in
 1. Make sure battery has a charge
 1. Make sure servo and ESC wires are plugged into the pwm board into the correct channels correctly
-1. Check to see if the steering and throttle topics are publishing data `rostopic echo /steering` and `rostopic echo /throttle`
-1. Verify that the throttle values found in [ros_racer_calibration_node](#ros_racer_calibration_node) were loaded properly when running  [ros racer launch](#ros racer launch) (Values will be printed to the terminal first when running the launch file) 
-1. Restart ROS core 
+1. Check to see if the steering and throttle topics are publishing data `ros2 topic echo /steering` and `ros2 topic echo /throttle`
+1. Verify that the throttle values found in [calibration_node](#calibration_node) were loaded properly when running [camera navigation](#camera_nav_launch_py) (Values will be printed to the terminal first when running the launch file) 
+1. Restart ROS2 daemon  `ros2 daemon stop` then `ros2 daemon start`
 1. Reboot if none of the above worked and try again `sudo reboot now`
 
 If the Throttle and steering are still not working after trying the procedure above, then it could be a hardware issue. (Did the car crash?)
 
-#### **Error With CV_Bridge Conversion From Image Message To OpenCV Image**
-
-Using **bridge_object.imgmsg_to_cv2()** threw errors on our Jetson Nano environment, so we had to resort to our own image decoder function. Function **decodeImage()** can be imported from **decoder.py**. If you don't want to use our function, the problem can be avoided by properly building CV_Bridge with Python3 in the ROS package.
-
-An alternative solution can be found <a href="https://medium.com/@beta_b0t/how-to-setup-ros-with-python-3-44a69ca36674" >here</a>
-
-### **ROS Version Is Not Compatible with Python3**
-If your're having issues using python3, then there is a chance that the virtual environment (explained in [**Environment Configuration**](#environment-configuration)) was not setup properly. Try setting up another environment to see if that solves the issue.
-
-More info found 
-<a href="https://medium.com/@beta_b0t/how-to-setup-ros-with-python-3-44a69ca36674" >here</a>
 
 <div align="center">
 
