@@ -54,13 +54,13 @@ Some jetsons may not have this enabled, so if needed please read the steps in th
 1. Pull docker image <a href="https://hub.docker.com/repository/docker/djnighti/ucsd_robo_car_simple_ros" >here</a> for this repo that contains this repo and all its dependecies for plug-n-play use. This link provides neccessary instructions for running the docker container.
 
 
-2. Calibrate the camera, throttle and steering values using the [ros_racer_calibration_node](#ros_racer_calibration_node)
+2. Calibrate the camera, throttle and steering values using the [calibration_node](#calibration_node)
 
-`roslaunch ucsd_robo_car_simple_ros ros_racer_calibration_launch.launch`
+`ros2 launch ucsd_robocar_navigation_pkg camera_nav_calibration.launch.py`
 
-3. Launch [ros racer launch](#ros racer launch)
+3. Launch [camera navigation](#camera_nav_launch_py)
 
-`roslaunch ucsd_robo_car_simple_ros ros_racer_launch.launch`
+`ros2 launch ucsd_robocar_navigation_pkg camera_nav.launch.py`
 
 4. Tune parameters in step 2 until desired behavior is achieved
 
@@ -86,9 +86,8 @@ Associated file: **pkg_locations_ucsd.yaml**
 
 Associated file: **ros_racer_calibration.yaml**
 
+
 <div align="center">
-
-
 
 ## Nodes
 
