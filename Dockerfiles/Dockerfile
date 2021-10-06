@@ -51,78 +51,37 @@ RUN apt-get update && \
 # Create sensor, actuator and nav workspaces
 #
 WORKDIR /
-# Nav stack
-RUN mkdir -p /home/projects/catkin_ws/src
-
-# Lidar stack
-RUN mkdir -p /home/projects/sensor_ws/lidars/rplidar/src
-RUN mkdir -p /home/projects/sensor_ws/lidars/rslidar/src
-RUN mkdir -p /home/projects/sensor_ws/lidars/livox/src
-RUN mkdir -p /home/projects/sensor_ws/lidars/sicktim/src
-
-# Camera stack
-RUN mkdir -p /home/projects/sensor_ws/cameras/zed/src
-RUN mkdir -p /home/projects/sensor_ws/cameras/intelD455/src
-RUN mkdir -p /home/projects/sensor_ws/cameras/oakd/src
-
-# IMU stack
-RUN mkdir -p /home/projects/sensor_ws/imu/artemis/src
-
-# GPS stack
-RUN mkdir -p /home/projects/sensor_ws/gps/rtk/src
-
-# Actuator stack
+# Nav pkg
+RUN mkdir -p /home/projects/ros2_ws/src
+# Sensor pkg 
+RUN mkdir -p /home/projects/sensor_ws/src
+# Actuator pkg
 RUN mkdir -p /home/projects/actuator_ws/src
 
-#
-# Get ucsd_robocar_navigation_pkg
-#
-WORKDIR /home/projects/nav_ws/src
-RUN git clone https://gitlab.com/djnighti/ucsd_robocar_nav_pkg.git
-WORKDIR /home/projects/nav_ws
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
-    ]
+# Lidar inventory
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/bpearl/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/rplidar/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/livox/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/sicktim/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/src
 
+# Camera inventory
+RUN mkdir -p /home/projects/sensor_ws/src/cameras/zed/src
+RUN mkdir -p /home/projects/sensor_ws/src/cameras/intelD455/src
+RUN mkdir -p /home/projects/sensor_ws/src/cameras/oakd/src
 
-#
-# Get ucsd_robocar_sensor_pkg
-#
-WORKDIR /home/projects/sensor_ws/src
-RUN git clone https://gitlab.com/djnighti/ucsd_robocar_sensor_pkg.git
-WORKDIR /home/projects/sensor_ws
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
-    ]
+# IMU inventory
+RUN mkdir -p /home/projects/sensor_ws/src/imu/artemis/src
 
+# GPS inventory
+RUN mkdir -p /home/projects/sensor_ws/src/gps/ublox/src
 
-#
-# Get RPLidar --ROS2
-#
-WORKDIR /home/projects/sensor_ws/lidars/rplidar/src
-RUN git clone https://github.com/youngday/rplidar_ros2.git
-WORKDIR /home/projects/sensor_ws/lidars/rplidar
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
-    ]
 
 
 #
 # Get RS Bpearl --ROS2
 #
-WORKDIR /home/projects/sensor_ws/lidars/rslidar/src
+WORKDIR /home/projects/sensor_ws/src/lidars/bpearl/src
 RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
     cd rslidar_sdk && \
     git submodule init && \
@@ -143,11 +102,26 @@ RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
 
 
 #
+# Get RPLidar --ROS2
+#
+WORKDIR /home/projects/sensor_ws/src/lidars/rplidar/src
+RUN git clone https://github.com/youngday/rplidar_ros2.git
+WORKDIR /home/projects/sensor_ws/src/lidars/rplidar
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
+
+
+#
 # Get livox --ROS2
 #
-WORKDIR /home/projects/sensor_ws/lidars/livox/src
+WORKDIR /home/projects/sensor_ws/src/lidars/livox/src
 RUN git clone https://github.com/Livox-SDK/livox_ros2_driver.git
-WORKDIR /home/projects/sensor_ws/lidars/livox
+WORKDIR /home/projects/sensor_ws/src/lidars/livox
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -160,9 +134,9 @@ RUN [\
 #
 # Get SickTim5xx --ROS2
 #
-WORKDIR /home/projects/sensor_ws/lidars/sicktim/src
+WORKDIR /home/projects/sensor_ws/src/lidars/sicktim/src
 RUN git clone https://github.com/SICKAG/sick_scan2.git
-WORKDIR /home/projects/sensor_ws/lidars/sicktim
+WORKDIR /home/projects/sensor_ws/src/lidars/sicktim
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -176,9 +150,9 @@ RUN [\
 #
 # Get LD06 lidar --ROS2
 #
-WORKDIR /home/projects/sensor_ws/lidars/ld06/src
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06/src
 RUN git clone https://github.com/linorobot/ldlidar.git
-WORKDIR /home/projects/sensor_ws/lidars/ld06
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -188,26 +162,13 @@ RUN [\
     source install/setup.bash"\
     ]
 
-#
-# Get Sparkfun IMU --ROS
-#
-WORKDIR /home/projects/sensor_ws/imu/artemis/src
-RUN git clone https://github.com/ENSTABretagneRobotics/razor_imu_9dof.git
-WORKDIR /home/projects/sensor_ws/imu/artemis
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/noetic/setup.bash && \
-    catkin_make && \
-    source devel/setup.bash"\
-    ]
 
 #
 # Get Intel D455 --ROS2
 #
-WORKDIR /home/projects/sensor_ws/cameras/intelD455/src
+WORKDIR /home/projects/sensor_ws/src/cameras/intelD455/src
 RUN git clone https://github.com/intel/ros2_intel_realsense.git
-WORKDIR /home/projects/sensor_ws/cameras/intelD455
+WORKDIR /home/projects/sensor_ws/src/cameras/intelD455
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -219,9 +180,9 @@ RUN [\
 #
 # Get OAK-D --ROS2
 #
-WORKDIR /home/projects/sensor_ws/cameras/oak/src
+WORKDIR /home/projects/sensor_ws/src/cameras/oak/src
 RUN git clone https://github.com/tiiuae/depthai_ctrl.git
-WORKDIR /home/projects/sensor_ws/cameras/oak
+WORKDIR /home/projects/sensor_ws/src/cameras/oak
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -230,20 +191,34 @@ RUN [\
     source install/setup.bash"\
     ]
 
-
 #
-# Get ucsd_robocar_actuator_pkg
+# Get Ublox GPS --ROS
 #
-WORKDIR /home/projects/actuator_ws/src
-RUN git clone https://gitlab.com/djnighti/ucsd_robocar_actuator_pkg.git
-WORKDIR /home/projects/actuator_ws
+WORKDIR /home/projects/sensor_ws/src/gps/ublox/src
+RUN git clone https://github.com/KumarRobotics/ublox.git
+WORKDIR /home/projects/sensor_ws/src/gps/ublox
 RUN [\
     "/bin/bash", \
     "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
+    "source /opt/ros/noetic/setup.bash && \
+    catkin_make && \
+    source devel/setup.bash"\
     ]
+
+#
+# Get Sparkfun IMU --ROS
+#
+WORKDIR /home/projects/sensor_ws/src/imu/artemis/src
+RUN git clone https://github.com/ENSTABretagneRobotics/razor_imu_9dof.git
+WORKDIR /home/projects/sensor_ws/src/imu/artemis
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/noetic/setup.bash && \
+    catkin_make && \
+    source devel/setup.bash"\
+    ]
+
 
 #
 # Vesc
@@ -266,11 +241,11 @@ RUN pip3 install \
 
 
 #
-# Get ucsd_robocar_pkg
+# Get ucsd_robocar_navigation_pkg
 #
-WORKDIR /home/projects/robocar_ws/src
-RUN git clone https://gitlab.com/djnighti/ucsd_robocar_pkg.git
-WORKDIR /home/projects/robocar_ws
+WORKDIR /home/projects/ros2_ws/src
+RUN git clone https://gitlab.com/djnighti/ucsd_robocar_nav_pkg.git
+WORKDIR /home/projects/ros2_ws
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -279,12 +254,21 @@ RUN [\
     source install/setup.bash"\
     ]
 
-#
-# Source all builds
-#
+###
+# TODO: ADD CUDA enabled openCV see: https://github.com/dusty-nv/jetson-containers/blob/master/Dockerfile.opencv
+###
+
+###
+# TODO: make sensor and actuator pkgs submodules of the nav pkg
+###
+
+
 ###
 # TODO: above is still WIP, fix sourcing below at the end
 ###
+#
+# Source all builds
+#
 #WORKDIR /
 #RUN echo 'source /opt/ros/${ROS_DISTRO}/setup.bash' >> /root/.bashrc && \
 #    echo 'source /home/projects/rplidar_ws/devel/setup.bash' >> /root/.bashrc && \
@@ -301,6 +285,6 @@ RUN [\
 
 
 #
-# Place user in catkin_ws
+# Place user in ros2_ws
 #
-WORKDIR /home/projects/catkin_ws/
+WORKDIR /home/projects/ros2_ws/
