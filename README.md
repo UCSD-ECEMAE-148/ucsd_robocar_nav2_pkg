@@ -72,6 +72,31 @@ Some jetsons may not have this enabled, so if needed please read the steps in th
 
 Associated file: **car_config.yaml**
 
+This file contains a list of all the components (sensors/actuators) available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
+
+ex. car_config.yaml
+sick: 1
+livox: 0
+bpearl: 0
+rp_lidar: 0
+ld06: 0
+artemis: 1
+ublox: 1
+vesc: 1
+adafruit: 0
+esp32: 0
+stm32: 0
+bldc_sensor: 1 
+bldc_no_sensor: 0
+
+This config corresponds to the following nodes being activated:
+- sick
+- artemis
+- ublox
+- vesc
+- bldc_sensor
+
+
 ### **pkg_locations_manufacture**
 
 Associated file: **pkg_locations_manufacture.yaml**
