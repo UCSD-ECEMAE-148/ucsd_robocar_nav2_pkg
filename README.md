@@ -75,33 +75,22 @@ Associated file: **car_config.yaml**
 This file contains a list of all the components (sensors/actuators) available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
 
 
-ex. car_config.yaml
-
+ex. **car_config.yaml**
+```
 sick: 1
-
 livox: 0
-
 bpearl: 0
-
 rp_lidar: 0
-
 ld06: 0
-
 artemis: 1
-
 ublox: 1
-
 vesc: 1
-
 adafruit: 0
-
 esp32: 0
-
 stm32: 0
-
 bldc_sensor: 1 
-
-bldc_no_sensor: 0
+bldc_no_sensor: 0 
+```
 
 This config corresponds to the following nodes being activated:
 - sick
@@ -118,6 +107,40 @@ Associated file: **pkg_locations_manufacture.yaml**
 ### **pkg_locations_ucsd**
 
 Associated file: **pkg_locations_ucsd.yaml**
+
+This file contains a list of all corresponding packages, launch files, sensor type, and desired published topics for all the components (sensors/actuators) available for ucsd_robocar framework. The only parameter that should be changed (if needed) is the ['topics_published'] arguement to suit the needs of the specific problem.
+
+This file is formatted the way it is because it is used to create a dynmically built launch file (more details in the [**all components**](#all_components_launch_py) launch file).
+
+ex. **pkg_locations_ucsd.yaml**
+```
+# 
+# param: ['package', 'launch_file', 'sensor_type', ['topics_published']]
+#
+
+# Lidars
+sick : ['ucsd_robocar_sensor_pkg', 'lidar_sicktim.launch.py','lidar', ['sick/scan']]
+livox : ['ucsd_robocar_sensor_pkg','lidar_livox.launch.py','lidar', ['livox/scan']]
+bpearl : ['ucsd_robocar_sensor_pkg','lidar_bpearl.launch.py','lidar', ['bpearl/scan']]
+rp_lidar : ['ucsd_robocar_sensor_pkg', 'lidar_rp.launch.py','lidar', ['rp/scan']]
+ld06 : ['ucsd_robocar_sensor_pkg','lidar_ld06.launch.py','lidar', ['ld06/scan']]
+
+# IMU
+artemis: ['ucsd_robocar_sensor_pkg', 'razor-pub.launch', 'imu', ['imu']]
+
+# GPS
+ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py', 'gps',['gps_topic_name']]
+
+# Cameras
+intel455: ['ucsd_robocar_sensor_pkg', 'camera_intel455.launch.py', 'camera', ['/camera/color/image_raw', '/camera/depth/image_rect_raw', '/camera/aligned_depth_to_color/color/points']]
+
+# Actuators
+vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py','motor', ['/steering', '/throttle']]
+adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py','motor', ['/steering', '/throttle']]
+esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py','motor', ['/steering', '/throttle']]
+stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py','motor', ['/steering', '/throttle']]
+
+```
 
 ### **ros_racer_calibration**
 
