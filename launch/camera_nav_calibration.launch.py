@@ -12,6 +12,7 @@ import yaml
 
 def generate_launch_description():
     nav_package = 'ucsd_robocar_nav2_pkg'
+    lane_detection2_package = 'ucsd_robocar_lane_detection2_pkg'
     all_components_launch = 'all_components.launch.py'
     cal_node_name = 'calibration_node'
 
@@ -25,7 +26,7 @@ def generate_launch_description():
         )
 
     calibration_node = Node(
-        package=nav_package,
+        package=lane_detection2_package,
         executable=cal_node_name,
         output='screen')
 
