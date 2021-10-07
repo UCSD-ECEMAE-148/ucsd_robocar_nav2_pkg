@@ -36,7 +36,7 @@ RUN apt-get update && apt-get install -y \
 #
 WORKDIR /
 RUN apt-get update && \
-    apt-get install -y \
+    apt-get install -y --no-install-recommends \
     python3-pip \
     python3-dev \
     nano \
@@ -44,7 +44,8 @@ RUN apt-get update && \
     x11-apps \
     nautilus \
     firefox \
-    git-all
+    git-all \
+    cheese
 
 
 #
