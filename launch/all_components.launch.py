@@ -10,7 +10,7 @@ from launch_ros.actions import PushRosNamespace
 import yaml
 
 car_parameter_input_path = str(os.path.dirname(__file__) + '/car_config.yaml')
-packages_info_path = str(os.path.dirname(__file__) + '/pkg_locations.yaml')
+packages_info_path = str(os.path.dirname(__file__) + '/pkg_locations_ucsd.yaml')
 
 def update_parameters(car_parameter_input_path):
         with open(car_parameter_input_path, "r") as file:
@@ -35,29 +35,23 @@ def update_packages(packages_info_path):
             return my_packages
 
 
-def generate_a_launch_description(some_package, some_launch):
-    ld = LaunchDescription()
-    _launch = IncludeLaunchDescription(
+def generate_a_launch_description(some_package, some_launch, new_topic_name):
+
+    return LaunchDescription([
+    DeclareLaunchArgument(
+            'topic_name',
+            default_value = 'default_value',
+            description = 'REQUIRED argument for new topic name (can use original topic name if needed)'
+        ),
+    IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(
                     get_package_share_directory(some_package),
                     some_launch)
-            )
-        )
-    ld.add_action(_launch)
-    return ld
-
-# def generate_dynamic_topic_names_params():
-#     my_packages_dict = update_packages(packages_info_path)
-#     topic_config_path = str(os.path.dirname(__file__) + '/topic_config.yaml'
-#     topic_config = open(color_config_path, "w")
-#     for key in my_packages_dict:
-#         pkg_name = my_packages_dict[key][0]
-#         launch_name = my_packages_dict[key][1]
-#         component_type = my_packages_dict[key][2]
-#         topic_names = my_packages_dict[key][3]
-#         topic_config.write(f"{component_type}: {topic_names}\n"
-#     topic_config.close()
+            ),
+            launch_arguments = {'topic_name': new_topic_name}.items()
+        ),
+    ])
 
 
 def generate_launch_description():
@@ -65,5 +59,7 @@ def generate_launch_description():
     for key in my_packages_dict:
         pkg_name = my_packages_dict[key][0]
         launch_name = my_packages_dict[key][1]
-        ld = generate_a_launch_description(pkg_name, launch_name)
+        component_type = my_packages_dict[key][2]
+        new_topic_name = my_packages_dict[key][3]
+        ld = generate_a_launch_description(pkg_name, launch_name, new_topic_name)
     return ld
