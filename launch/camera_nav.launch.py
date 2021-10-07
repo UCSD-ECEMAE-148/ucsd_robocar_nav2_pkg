@@ -11,7 +11,8 @@ import yaml
 
 
 def generate_launch_description():
-    nav_package = 'ucsd_robocar_nav_pkg'
+    nav_package = 'ucsd_robocar_nav2_pkg'
+    lane_detection2_package = 'ucsd_robocar_lane_detection2_package_pkg'
     all_components_launch = 'all_components.launch.py'
     calibration_file = 'ros_racer_calibration.yaml'
     ld_node_name = 'lane_detection_node'
@@ -32,13 +33,13 @@ def generate_launch_description():
         calibration_file)
 
     lane_detection_node = Node(
-        package=nav_package,
+        package=lane_detection2_package,
         executable=ld_node_name,
         output='screen',
         parameters=[config])
 
     lane_guidance_node = Node(
-        package=nav_package,
+        package=lane_detection2_package,
         executable=lg_node_name,
         output='screen',
         parameters=[config])
