@@ -1,6 +1,6 @@
 from setuptools import setup
 
-package_name = 'ucsd_robocar_nav_pkg'
+package_name = 'ucsd_robocar_nav2_pkg'
 
 setup(
     name=package_name,
