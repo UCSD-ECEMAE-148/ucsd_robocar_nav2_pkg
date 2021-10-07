@@ -115,30 +115,30 @@ This file is formatted the way it is because it is used to create a dynmically b
 ex. **pkg_locations_ucsd.yaml**
 ```
 # 
-# param: ['package', 'launch_file', 'sensor_type', ['topics_published']]
+# param: ['package', 'launch_file', 'sensor_type', 'topics_published']
 #
 
 # Lidars
-sick : ['ucsd_robocar_sensor_pkg', 'lidar_sicktim.launch.py','lidar', ['sick/scan']]
-livox : ['ucsd_robocar_sensor_pkg','lidar_livox.launch.py','lidar', ['livox/scan']]
-bpearl : ['ucsd_robocar_sensor_pkg','lidar_bpearl.launch.py','lidar', ['bpearl/scan']]
-rp_lidar : ['ucsd_robocar_sensor_pkg', 'lidar_rp.launch.py','lidar', ['rp/scan']]
-ld06 : ['ucsd_robocar_sensor_pkg','lidar_ld06.launch.py','lidar', ['ld06/scan']]
+sick : ['ucsd_robocar_sensor_pkg', 'lidar_sicktim.launch.py','lidar', '/sick/scan']
+livox : ['ucsd_robocar_sensor_pkg','lidar_livox.launch.py','lidar', '/livox/scan']
+bpearl : ['ucsd_robocar_sensor_pkg','lidar_bpearl.launch.py','lidar', '/bpearl/scan']
+rp_lidar : ['ucsd_robocar_sensor_pkg', 'lidar_rp.launch.py','lidar', '/rp/scan']
+ld06 : ['ucsd_robocar_sensor_pkg','lidar_ld06.launch.py','lidar', '/ld06/scan']
 
 # IMU
-artemis: ['ucsd_robocar_sensor_pkg', 'razor-pub.launch', 'imu', ['imu']]
+artemis: ['ucsd_robocar_sensor_pkg', 'razor-pub.launch', 'imu', '/artemis/imu']
 
 # GPS
-ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py', 'gps',['gps_topic_name']]
+ublox: ['ucsd_robocar_sensor_pkg', 'ublox.launch.py', 'gps','/ublox/gps_topic_name']
 
 # Cameras
-intel455: ['ucsd_robocar_sensor_pkg', 'camera_intel455.launch.py', 'camera', ['/camera/color/image_raw', '/camera/depth/image_rect_raw', '/camera/aligned_depth_to_color/color/points']]
+intel455: ['ucsd_robocar_sensor_pkg', 'camera_intel455.launch.py', 'camera', '/intel/camera/color/image_raw']
 
 # Actuators
-vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py','motor', ['/steering', '/throttle']]
-adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py','motor', ['/steering', '/throttle']]
-esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py','motor', ['/steering', '/throttle']]
-stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py','motor', ['/steering', '/throttle']]
+vesc: ['ucsd_robocar_actuator_pkg', 'vesc.launch.py','motor', '/vesc/throttle']
+adafruit: ['ucsd_robocar_actuator_pkg', 'adafruit.launch.py','motor', '/adafruit/throttle']
+esp32: ['ucsd_robocar_actuator_pkg', 'esp32.launch.py','motor', '/esp32/throttle']
+stm32: ['ucsd_robocar_actuator_pkg', 'stm32.launch.py','motor', '/stm32/throttle']
 
 ```
 
