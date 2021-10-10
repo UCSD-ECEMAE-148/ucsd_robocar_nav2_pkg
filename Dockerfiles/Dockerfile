@@ -57,6 +57,9 @@ RUN apt-get update && \
 WORKDIR /
 # ros2 ws
 RUN mkdir -p /home/projects/ros2_ws/src
+WORKDIR /
+# ros1 ws
+RUN mkdir -p /home/projects/ros1_ws/src
 # f110_ws
 RUN mkdir -p /home/projects/f110_ws/src
 # Sensor pkg 
@@ -261,6 +264,41 @@ RUN [\
     catkin_make && \
     source devel/setup.bash"\
     ]
+
+
+#
+# Get ucsd_robocar_hub1
+#
+WORKDIR /home/projects/ros1_ws/src
+RUN git clone https://gitlab.com/ucsd_robocar/ucsd_robocar_hub1.git
+WORKDIR /home/projects/ros1_ws
+RUN git submodule update --init --recursive
+RUN git submodule update --remote --merge
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/noetic/setup.bash && \
+    catkin_make && \
+    source devel/setup.bash"\
+    ]
+
+
+#
+# Get ucsd_robocar_hub2
+#
+WORKDIR /home/projects/ros2_ws/src
+RUN git clone https://gitlab.com/ucsd_robocar2/ucsd_robocar_hub2.git
+WORKDIR /home/projects/ros2_ws
+RUN git submodule update --init --recursive
+RUN git submodule update --remote --merge
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
+
 
 ###
 # TODO: ADD CUDA enabled openCV see: https://github.com/dusty-nv/jetson-containers/blob/master/Dockerfile.opencv
