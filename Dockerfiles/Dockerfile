@@ -29,6 +29,7 @@ RUN apt-get update && apt-get install -y \
         ros-noetic-hector-slam \
         ros-noetic-scan-tools \
         ros-noetic-razor-imu-9dof \
+        ros-noetic-driver-base \
         ros-noetic-map-server &&\
     rm -rf /var/lib/apt/lists/*
 
@@ -170,28 +171,28 @@ RUN [\
 #
 WORKDIR /home/projects/sensor_ws/src/cameras/intelD455/src
 RUN git clone https://github.com/intel/ros2_intel_realsense.git
-WORKDIR /home/projects/sensor_ws/src/cameras/intelD455
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
-    ]
+#WORKDIR /home/projects/sensor_ws/src/cameras/intelD455
+#RUN [\
+#    "/bin/bash", \
+#    "-c", \
+#    "source /opt/ros/foxy/setup.bash && \
+#    colcon build && \
+#    source install/setup.bash"\
+#    ]
 
 #
 # Get OAK-D --ROS2
 #
 WORKDIR /home/projects/sensor_ws/src/cameras/oak/src
 RUN git clone https://github.com/tiiuae/depthai_ctrl.git
-WORKDIR /home/projects/sensor_ws/src/cameras/oak
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/foxy/setup.bash && \
-    colcon build && \
-    source install/setup.bash"\
-    ]
+#WORKDIR /home/projects/sensor_ws/src/cameras/oak
+#RUN [\
+#    "/bin/bash", \
+#    "-c", \
+#    "source /opt/ros/foxy/setup.bash && \
+#    colcon build && \
+#    source install/setup.bash"\
+#    ]
 
 #
 # Get Ublox GPS --ROS2
