@@ -202,10 +202,10 @@ WORKDIR /home/projects/sensor_ws/src/gps/ublox
 RUN [\
     "/bin/bash", \
     "-c", \
-    "source /opt/ros/noetic/setup.bash && \
+    "source /opt/ros/foxy/setup.bash && \
     rosdep update && rosdep install --from-path src --ignore-src -y && \
-    catkin_make && \
-    source devel/setup.bash"\
+    colcon build && \
+    source install/setup.bash"\
     ]
 
 
