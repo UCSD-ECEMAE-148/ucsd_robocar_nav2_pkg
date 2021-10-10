@@ -47,7 +47,8 @@ RUN apt-get update && \
     nautilus \
     firefox \
     git-all \
-    cheese
+    cheese \
+    jstest-gtk
 
 
 #
