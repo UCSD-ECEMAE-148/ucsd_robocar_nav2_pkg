@@ -28,6 +28,7 @@ RUN apt-get update && apt-get install -y \
         ros-noetic-navigation \ 
         ros-noetic-hector-slam \
         ros-noetic-scan-tools \
+        ros-noetic-razor-imu-9dof \
         ros-noetic-map-server &&\
     rm -rf /var/lib/apt/lists/*
 
@@ -193,25 +194,11 @@ RUN [\
     ]
 
 #
-# Get Ublox GPS --ROS
+# Get Ublox GPS --ROS1
 #
 WORKDIR /home/projects/sensor_ws/src/gps/ublox/src
 RUN git clone https://github.com/KumarRobotics/ublox.git
 WORKDIR /home/projects/sensor_ws/src/gps/ublox
-RUN [\
-    "/bin/bash", \
-    "-c", \
-    "source /opt/ros/noetic/setup.bash && \
-    catkin_make && \
-    source devel/setup.bash"\
-    ]
-
-#
-# Get Sparkfun IMU --ROS
-#
-WORKDIR /home/projects/sensor_ws/src/imu/artemis/src
-RUN git clone https://github.com/ENSTABretagneRobotics/razor_imu_9dof.git
-WORKDIR /home/projects/sensor_ws/src/imu/artemis
 RUN [\
     "/bin/bash", \
     "-c", \
