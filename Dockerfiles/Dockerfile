@@ -194,15 +194,16 @@ RUN [\
     ]
 
 #
-# Get Ublox GPS --ROS1
+# Get Ublox GPS --ROS2
 #
 WORKDIR /home/projects/sensor_ws/src/gps/ublox/src
-RUN git clone https://github.com/KumarRobotics/ublox.git
+RUN git clone -b foxy-devel https://github.com/KumarRobotics/ublox.git
 WORKDIR /home/projects/sensor_ws/src/gps/ublox
 RUN [\
     "/bin/bash", \
     "-c", \
     "source /opt/ros/noetic/setup.bash && \
+    rosdep update && rosdep install --from-path src --ignore-src -y && \
     catkin_make && \
     source devel/setup.bash"\
     ]
