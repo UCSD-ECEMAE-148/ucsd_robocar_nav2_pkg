@@ -54,8 +54,10 @@ RUN apt-get update && \
 # Create sensor, actuator and nav workspaces
 #
 WORKDIR /
-# Nav pkg
+# ros2 ws
 RUN mkdir -p /home/projects/ros2_ws/src
+# f110_ws
+RUN mkdir -p /home/projects/f110_ws/src
 # Sensor pkg 
 RUN mkdir -p /home/projects/sensor_ws/src
 # Actuator pkg
@@ -242,6 +244,21 @@ RUN [\
     "source /opt/ros/foxy/setup.bash && \
     colcon build && \
     source install/setup.bash"\
+    ]
+
+
+#
+# Get f110
+#
+WORKDIR /home/projects/f110_ws/src
+RUN git clone https://github.com/f1tenth/f110_system
+WORKDIR /home/projects/f110_ws/
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/noetic/setup.bash && \
+    catkin_make && \
+    source devel/setup.bash"\
     ]
 
 ###
