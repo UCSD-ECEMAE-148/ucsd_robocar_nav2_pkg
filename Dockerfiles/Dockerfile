@@ -7,6 +7,14 @@ RUN echo "deb http://packages.ros.org/ros/ubuntu focal main" > /etc/apt/sources.
 
 # setup keys
 RUN apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+RUN apt-key adv --keyserver keyserver.ubuntu.com --recv-key F6E65AC044F831AC80A06380C8B3A55A6F3EFCDE || sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-key F6E65AC044F831AC80A06380C8B3A55A6F3EFCDE
+RUN add-apt-repository "deb https://librealsense.intel.com/Debian/apt-repo $(lsb_release -cs) main" -u
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    apt-utils
+    librealsense2-utils \
+    librealsense2-dev
+
+
 
 ENV ROS1_DISTRO noetic
 ENV ROS2_DISTRO foxy
@@ -17,6 +25,7 @@ WORKDIR /
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-desktop=0.9.2-1* \
     ros-foxy-ros1-bridge \
+    ros-foxy-realsense2-camera \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -30,7 +39,8 @@ RUN apt-get update && apt-get install -y \
         ros-noetic-scan-tools \
         ros-noetic-razor-imu-9dof \
         ros-noetic-driver-base \
-        ros-noetic-map-server &&\
+        ros-noetic-map-server \
+        ros-noetic-realsense2-camera &&\
     rm -rf /var/lib/apt/lists/*
 
 #
@@ -176,12 +186,13 @@ RUN [\
 # Get Intel D455 --ROS2
 #
 WORKDIR /home/projects/sensor_ws/src/cameras/intelD455/src
-RUN git clone https://github.com/intel/ros2_intel_realsense.git
+RUN git clone -b foxy https://github.com/IntelRealSense/realsense-ros.git
 #WORKDIR /home/projects/sensor_ws/src/cameras/intelD455
 #RUN [\
 #    "/bin/bash", \
 #    "-c", \
 #    "source /opt/ros/foxy/setup.bash && \
+#    rosdep update && rosdep install --from-path src --ignore-src -y && \
 #    colcon build && \
 #    source install/setup.bash"\
 #    ]
