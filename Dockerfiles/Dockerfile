@@ -26,7 +26,27 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-desktop=0.9.2-1* \
     ros-foxy-ros1-bridge \
     ros-foxy-realsense2-camera \
+    ros-foxy-realsense2-camera-msgs \
+    ros-foxy-librealsense2 \ 
+    ros-foxy-message-filters \
+    ros-foxy-image-transport \
+    ros-foxy-sick-scan2 \
     && rm -rf /var/lib/apt/lists/*
+
+
+#
+# intel debian packages
+#
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libssl-dev \
+    libusb-1.0-0-dev \
+    pkg-config \
+    libgtk-3-dev \
+    libglfw3-dev \
+    libgl1-mesa-dev \
+    libglu1-mesa-dev
+
+apt-get update && apt-get install -y --no-install-recommends libssl-dev libusb-1.0-0-dev pkg-config libgtk-3-dev libglfw3-dev libgl1-mesa-dev libglu1-mesa-dev
 
 
 #
@@ -34,7 +54,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 #
 RUN apt-get update && apt-get install -y \
         ros-noetic-rosbash \
-        ros-noetic-navigation \ 
+        ros-noetic-navigation \
+        ros-noetic-sick-scan \ 
         ros-noetic-hector-slam \
         ros-noetic-scan-tools \
         ros-noetic-razor-imu-9dof \
@@ -163,7 +184,7 @@ RUN [\
     colcon build && \
     source install/setup.bash"\
     ]
-#RUN apt-get install -y ros-noetic-sick-scan
+
 
 
 #
