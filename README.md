@@ -36,7 +36,7 @@ Some jetsons may not have this enabled, so if needed please read the steps in th
 
 </div>
 
-1. Pull docker image <a href="https://hub.docker.com/repository/docker/djnighti/ucsd_robo_car_simple_ros" >here</a> for this repo that contains this repo and all its dependecies for plug-n-play use. This link provides neccessary instructions for running the docker container.
+1. Pull docker image <a href="https://hub.docker.com/repository/docker/djnighti/ucsd_robocar" >here</a> for this repo that contains this repo and all its dependecies for plug-n-play use. This link provides neccessary instructions for running the docker container.
 
 
 2. Calibrate the camera, throttle and steering values using the [calibration_node](#calibration_node)
