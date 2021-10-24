@@ -195,7 +195,7 @@ This file will launch all the sensors and actuators specified as **active** in [
 #### **camera navigation calibration**
 
 Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
-Associated file: **ros_racer_calibration_launch.launch**
+Associated file: **camera_nav_calibration.launch.py**
 
 This file will launch the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
 
@@ -204,7 +204,7 @@ This file will launch the **calibration_node** from [ucsd_robocar_lane_detection
 #### **camera navigation**
 
 Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
-Associated file: **ros_racer_calibration_launch.launch**
+Associated file: **camera_nav.launch.py**
 Associated nodes: lane_detection_node, lane_guidance_node
 
 This file will launch both the **lane_detection_node** and **lane_guidance_node** and load the parameters determined using the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) and launch [**all components**](#all_components_launch_py)
