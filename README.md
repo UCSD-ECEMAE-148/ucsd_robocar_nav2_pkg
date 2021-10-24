@@ -32,7 +32,7 @@
 
 Associated file: **x11_forwarding_steps.txt**
 
-Some jetsons may not have this enabled, so if needed please read the steps in this file to setup X11 forwarding
+Some jetsons may not have this enabled, so if needed please read the steps <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_nav2_pkg/-/blob/master/x11_forwarding_steps.txt" >here</a> to setup X11 forwarding
 
 <div align="center">
 
