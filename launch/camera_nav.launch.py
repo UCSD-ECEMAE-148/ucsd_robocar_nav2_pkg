@@ -14,9 +14,7 @@ def generate_launch_description():
     nav_package = 'ucsd_robocar_nav2_pkg'
     lane_detection2_package = 'ucsd_robocar_lane_detection2_package_pkg'
     all_components_launch = 'all_components.launch.py'
-    calibration_file = 'ros_racer_calibration.yaml'
-    ld_node_name = 'lane_detection_node'
-    lg_node_name = 'lane_guidance_node'
+    camera_nav_launch = camera_nav.launch.py
 
     ld = LaunchDescription()
     components_launch = IncludeLaunchDescription(
@@ -27,25 +25,14 @@ def generate_launch_description():
             )
         )
 
-    config = os.path.join(
-        get_package_share_directory(nav_package),
-        'config',
-        calibration_file)
-
-    lane_detection_node = Node(
-        package=lane_detection2_package,
-        executable=ld_node_name,
-        output='screen',
-        parameters=[config])
-
-    lane_guidance_node = Node(
-        package=lane_detection2_package,
-        executable=lg_node_name,
-        output='screen',
-        parameters=[config])
-
+    cam_nav_launch = IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(
+                    get_package_share_directory(lane_detection2_package),
+                    camera_nav_launch)
+            )
+        )
 
     ld.add_action(components_launch)
-    ld.add_action(lane_detection_node)
-    ld.add_action(lane_guidance_node)
+    ld.add_action(cam_nav_launch)
     return ld
