@@ -21,6 +21,16 @@
         - [throttle](#throttle)
         - [camera](#camera)
         - [centroid](#centroid)
+    - [ucsd_robocar_sensor2_pkg](#ucsd-robocar-sensor2-pkg)
+      - [Nodes](#nodes)
+        - [lane_detection_node](#lane_detection_node)
+      - [Topics](#topics)
+        - [steering](#steering)
+    - [ucsd_robocar_actuator2_pkg](#ucsd-robocar-actuator2-pkg)
+      - [Nodes](#nodes)
+        - [lane_detection_node](#lane_detection_node)
+      - [Topics](#topics)
+        - [steering](#steering)
   - [**Launch**](#launch)
     - [all components](#all_components_launch_py)
     - [camera navigation calibration](#camera-navigation-calibration-launch)
@@ -30,7 +40,6 @@
   - [**Troubleshooting**](#troubleshooting)
     - [Camera not working](#camera-not-working)
     - [Throttle and steering not working](#throttle-and-steering-not-working)
-
 
 ## **Enable X11 forwarding**
 
@@ -157,6 +166,29 @@ All the details for this package about all the nodes, topics and launch files ar
 | lane_guidance_node  | /centroid | /steering **and** /throttle |
 | calibration_node    | /camera/color/image_raw     | /steering **and** /throttle  |
 
+### ucsd_robocar_sensor2_pkg
+
+All the details for this package about all the nodes, topics and launch files are exaplained in **explcit** detail <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_sensor2_pkg" >**here**</a> from its official git repo. **HIGHLY RECOMMENDED TO GO THROUGH THE README TO UNDERSTAND HOW TO USE IT.**
+
+| Nodes | Subscribed Topics | Published Topics |
+| ------ | ------ | ------ |
+| lane_detection_node | /camera/color/image_raw     | /centroid |
+| lane_guidance_node  | /centroid | /steering **and** /throttle |
+| calibration_node    | /camera/color/image_raw     | /steering **and** /throttle  |
+
+### ucsd_robocar_actuator2_pkg
+
+All the details for this package about all the nodes, topics and launch files are exaplained in **explcit** detail <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_actuator2_pkg" >**here**</a> from its official git repo. **HIGHLY RECOMMENDED TO GO THROUGH THE README TO UNDERSTAND HOW TO USE IT.**
+
+| Nodes | Subscribed Topics | Published Topics |
+| ------ | ------ | ------ |
+| lane_detection_node | /camera/color/image_raw     | /centroid |
+| lane_guidance_node  | /centroid | /steering **and** /throttle |
+| calibration_node    | /camera/color/image_raw     | /steering **and** /throttle  |
+
+
+https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg
+
 
 <div align="center">
 
@@ -216,4 +248,10 @@ For help with using ROS in the terminal and in console scripts, check out these 
 </div>
 
 [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#troubleshooting" >here</a>
+
+[ucsd_robocar_sensor2_pkg](#ucsd-robocar-sensor2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_sensor2_pkg#ucsd_robocar_sensor_pkg" >here</a>
+
+[ucsd_robocar_actuator2_pkg](#ucsd-robocar-actuator2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_actuator2_pkg/-/tree/master#ucsd_robocar_actuator_pkg" >here</a>
+
+
 
