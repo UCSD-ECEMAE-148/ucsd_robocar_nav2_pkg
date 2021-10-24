@@ -21,8 +21,6 @@
   - [**Tools**](#tools)
     - [ROS1&2 Guide Books](#ros12-guide-books)
   - [**Troubleshooting**](#troubleshooting)
-    - [Camera not working](#camera-not-working)
-    - [Throttle and steering not working](#throttle-and-steering-not-working)
   - [**Demonstration videos**](#demonstration-videos)
     - [Lane detection example with yellow filter](#lane-detection-example-with-yellow-filter)
     - [Blue color detection](#blue-color-detection)
