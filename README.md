@@ -240,9 +240,9 @@ For help with using ROS in the terminal and in console scripts, check out these 
 
 [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#troubleshooting" >here</a>
 
-[ucsd_robocar_sensor2_pkg](#ucsd-robocar-sensor2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_sensor2_pkg#ucsd_robocar_sensor_pkg" >here</a>
+[ucsd_robocar_sensor2_pkg](#ucsd-robocar-sensor2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_sensor2_pkg#troubleshooting" >here</a>
 
-[ucsd_robocar_actuator2_pkg](#ucsd-robocar-actuator2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_actuator2_pkg/-/tree/master#ucsd_robocar_actuator_pkg" >here</a>
+[ucsd_robocar_actuator2_pkg](#ucsd-robocar-actuator2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_actuator2_pkg#troubleshooting" >here</a>
 
 
 <div align="center">
