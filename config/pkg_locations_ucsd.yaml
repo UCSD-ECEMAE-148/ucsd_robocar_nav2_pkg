@@ -3,17 +3,17 @@
 #
 
 # Lidars
-sick : ['ucsd_robocar_sensor2_pkg', 'lidar_sicktim.launch.py','lidar', '/sick/scan']
-livox : ['ucsd_robocar_sensor2_pkg','lidar_livox.launch.py','lidar', '/livox/scan']
-bpearl : ['ucsd_robocar_sensor2_pkg','lidar_bpearl.launch.py','lidar', '/bpearl/scan']
-rp_lidar : ['ucsd_robocar_sensor2_pkg', 'lidar_rp.launch.py','lidar', '/rp/scan']
-ld06 : ['ucsd_robocar_sensor2_pkg','lidar_ld06.launch.py','lidar', '/ld06/scan']
+sick : ['ucsd_robocar_sensor2_pkg', 'lidar_sicktim.launch.py','lidar', '/scan']
+livox : ['ucsd_robocar_sensor2_pkg','lidar_livox.launch.py','lidar', '/scan']
+bpearl : ['ucsd_robocar_sensor2_pkg','lidar_bpearl.launch.py','lidar', '/scan']
+rp_lidar : ['ucsd_robocar_sensor2_pkg', 'lidar_rp.launch.py','lidar', '/scan']
+ld06 : ['ucsd_robocar_sensor2_pkg','lidar_ld06.launch.py','lidar', '/scan']
 
 # IMU
-artemis: ['ucsd_robocar_sensor2_pkg', 'razor-pub.launch', 'imu', '/artemis/imu']
+artemis: ['ucsd_robocar_sensor2_pkg', 'razor-pub.launch', 'imu', '/imu']
 
 # GPS
-ublox: ['ucsd_robocar_sensor2_pkg', 'ublox.launch.py', 'gps','/ublox/gps_topic_name']
+ublox: ['ucsd_robocar_sensor2_pkg', 'ublox.launch.py', 'gps','/gps_topic_name']
 
 # Cameras
 webcam: ['ucsd_robocar_sensor2_pkg', 'camera_webcam.launch.py', 'camera', '/camera/color/image_raw']
