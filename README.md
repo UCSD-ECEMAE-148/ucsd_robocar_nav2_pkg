@@ -74,19 +74,23 @@ livox: 0
 bpearl: 0
 rp_lidar: 0
 ld06: 0
-artemis: 1
+webcam: 1
+intelD455: 0
+oakd: 0
+zed: 0
+artemis: 0
 ublox: 1
 vesc: 1
 adafruit: 0
 esp32: 0
 stm32: 0
-bldc_sensor: 1 
-bldc_no_sensor: 0 
+bldc_sensor: 1
+bldc_no_sensor: 0
 ```
 
 This config corresponds to the following nodes being activated:
 - sick
-- artemis
+- webcam
 - ublox
 - vesc
 - bldc_sensor
