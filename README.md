@@ -41,18 +41,13 @@ Some jetsons may not have this enabled, so if needed please read the steps <a hr
 </div>
 
 1. Pull docker image <a href="https://hub.docker.com/repository/docker/djnighti/ucsd_robocar" >**here**</a> for this repo that contains this repo and all its dependecies for plug-n-play use. This link provides neccessary instructions for running the docker container.
-
 1. Make sure that the [**car_config**](#car_config) has been updated to reflect your specific cars configuration of sensors and actuators. Once this updated, make sure to recompile the packages in the ros2_ws.
-
 1. Calibrate the camera, throttle and steering values using the [**calibration_node**](#calibration_node)
-
-`ros2 launch ucsd_robocar_navigation_pkg camera_nav_calibration.launch.py`
-
+1. `ros2 launch ucsd_robocar_navigation_pkg camera_nav_calibration.launch.py`
 1. Launch [**camera navigation**](#camera_nav_launch_py)
-
-`ros2 launch ucsd_robocar_navigation_pkg camera_nav.launch.py`
-
+1. `ros2 launch ucsd_robocar_navigation_pkg camera_nav.launch.py`
 1. Tune parameters in the calibration until desired behavior is achieved
+
 
 <div align="center">
 
