@@ -61,8 +61,8 @@ Some jetsons may not have this enabled, so if needed please read the steps <a hr
 
 ### **car_config**
 
-Associated package: ucsd_robocar_nav2_pkg (This Package)
-Associated file: **car_config.yaml**
+- Associated package: ucsd_robocar_nav2_pkg (This Package)
+- Associated file: **car_config.yaml**
 
 This file contains a list of all the components (sensors/actuators) available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
 
@@ -97,8 +97,8 @@ This config corresponds to the following nodes being activated:
 
 ### **pkg_locations_ucsd**
 
-Associated package: ucsd_robocar_nav2_pkg (This Package)
-Associated file: **pkg_locations_ucsd.yaml**
+- Associated package: ucsd_robocar_nav2_pkg (This Package)
+- Associated file: **pkg_locations_ucsd.yaml**
 
 This file contains a list of all corresponding packages, launch files, sensor type, and desired published topics for all the components (sensors/actuators) available for ucsd_robocar framework. The only parameter that should be changed (if needed) is the ['topics_published'] arguement to suit the needs of the specific problem.
 
@@ -139,8 +139,8 @@ stm32: ['ucsd_robocar_actuator2_pkg', 'stm32.launch.py','motor', '/stm32/throttl
 
 ### **ros_racer_calibration**
 
-Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
-Associated file: **ros_racer_calibration.yaml**
+- Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
+- Associated file: **ros_racer_calibration.yaml**
 
 See details <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#ros_racer_calibration" >**here**</a> that explain this config file.
 
@@ -192,9 +192,9 @@ All the details for this package about all the nodes, topics and launch files ar
 
 #### **all components**
 
-Associated package: ucsd_robocar_nav2_pkg (This Package)
-
-Associated file: **all_components.launch.py**
+- Associated package: ucsd_robocar_nav2_pkg (This Package)
+- Associated file: **all_components.launch.py**
+- Associated nodes: nodes for all sensors and actuators (which are variables set in [**car_config**](#car_config))
 
 This file will launch all the sensors and actuators specified as **active** in [**car_config**](#car_config)
 
@@ -202,9 +202,9 @@ This file will launch all the sensors and actuators specified as **active** in [
 
 #### **camera navigation calibration**
 
-Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
-
-Associated file: **camera_nav_calibration.launch.py**
+- Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
+- Associated file: **camera_nav_calibration.launch.py**
+- Associated nodes: lane_detection_node, nodes for camera sensor and actuators (which are variables set in [**car_config**](#car_config))
 
 This file will launch the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
 
@@ -212,11 +212,9 @@ This file will launch the **calibration_node** from [ucsd_robocar_lane_detection
 
 #### **camera navigation**
 
-Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
-
-Associated file: **camera_nav.launch.py**
-
-Associated nodes: lane_detection_node, lane_guidance_node
+- Associated package: [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg)
+- Associated file: **camera_nav.launch.py**
+- Associated nodes: lane_detection_node, lane_guidance_node, nodes for camera sensor and actuators (which are variables set in [**car_config**](#car_config))
 
 This file will launch both the **lane_detection_node** and **lane_guidance_node** and load the parameters determined using the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) and launch [**all components**](#all_components_launch_py)
 
