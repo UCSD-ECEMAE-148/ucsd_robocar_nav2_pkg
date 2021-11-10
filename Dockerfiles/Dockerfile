@@ -233,7 +233,7 @@ RUN git clone -b foxy https://github.com/IntelRealSense/realsense-ros.git
 #    "source /opt/ros/foxy/setup.bash && \
 #    rosdep update && rosdep install --from-path src --ignore-src -y && \
 #    colcon build && \
-#    source install/setup.bash"\
+#    source install/local_setup.bash"\
 #    ]
 
 #
