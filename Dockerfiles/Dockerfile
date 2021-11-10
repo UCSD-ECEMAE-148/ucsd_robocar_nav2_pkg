@@ -61,7 +61,8 @@ RUN apt-get update && apt-get install -y \
         ros-noetic-razor-imu-9dof \
         ros-noetic-driver-base \
         ros-noetic-map-server \
-        ros-noetic-realsense2-camera &&\
+        ros-noetic-realsense2-camera 
+        ros-noetic-realsense2-description &&\
     rm -rf /var/lib/apt/lists/*
 
 #
@@ -108,6 +109,7 @@ RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/src
 # Camera inventory
 RUN mkdir -p /home/projects/sensor_ws/src/cameras/zed/src
 RUN mkdir -p /home/projects/sensor_ws/src/cameras/intelD455/src
+RUN mkdir -p /home/projects/sensor_ws/src/cameras/intelSDK/src
 RUN mkdir -p /home/projects/sensor_ws/src/cameras/oakd/src
 
 # IMU inventory
@@ -202,6 +204,22 @@ RUN [\
     source install/setup.bash"\
     ]
 
+
+#
+# Get Intel SDK
+#
+WORKDIR /home/projects/sensor_ws/src/cameras/intelSDK/src
+RUN git clone -b ros2debian https://github.com/IntelRealSense/librealsense
+#WORKDIR /home/projects/sensor_ws/src/cameras/intelSDK
+#RUN [\
+#    "/bin/bash", \
+#    "-c", \
+#    "source /opt/ros/foxy/setup.bash && \
+#    apt-get update && \
+#    rosdep update && rosdep install --from-path src --ignore-src -y && \
+#    colcon build --base-paths src/librealsense && \
+#    source install/setup.bash"\
+#    ]
 
 #
 # Get Intel D455 --ROS2
