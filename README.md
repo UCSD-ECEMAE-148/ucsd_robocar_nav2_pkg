@@ -43,9 +43,9 @@ Some jetsons may not have this enabled, so if needed please read the steps <a hr
 1. Pull docker image <a href="https://hub.docker.com/repository/docker/djnighti/ucsd_robocar" >**here**</a> for this repo. The docker image contains all dependecies for plug-n-play use and also provides neccessary instructions for how to run the docker container.
 1. Make sure that the [**car_config**](#car_config) has been updated to reflect your specific cars configuration of sensors and actuators. Once this updated, make sure to recompile the packages in the ros2_ws.
 1. Calibrate the camera, throttle and steering values using the [**calibration_node**](#calibration_node)
-1. `ros2 launch ucsd_robocar_navigation_pkg camera_nav_calibration.launch.py`
+1. `ros2 launch ucsd_robocar_nav2_pkg camera_nav_calibration.launch.py`
 1. Launch [**camera navigation**](#camera_nav_launch_py)
-1. `ros2 launch ucsd_robocar_navigation_pkg camera_nav.launch.py`
+1. `ros2 launch ucsd_robocar_nav2_pkg camera_nav.launch.py`
 1. Tune parameters in the calibration until desired behavior is achieved
 
 
@@ -194,7 +194,7 @@ All the details for this package about all the nodes, topics and launch files ar
 
 This file will launch all the sensors and actuators specified as **active** in [**car_config**](#car_config)
 
-`ros2 launch ucsd_robocar_navigation_pkg all_components.launch.py`
+`ros2 launch ucsd_robocar_nav2_pkg all_components.launch.py`
 
 #### **camera navigation calibration**
 
@@ -204,7 +204,7 @@ This file will launch all the sensors and actuators specified as **active** in [
 
 This file will launch the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
 
-`ros2 launch ucsd_robocar_navigation_pkg camera_nav_calibration.launch.py`
+`ros2 launch ucsd_robocar_nav2_pkg camera_nav_calibration.launch.py`
 
 #### **camera navigation**
 
@@ -217,7 +217,7 @@ This file will launch both the **lane_detection_node** and **lane_guidance_node*
 
 **Before launching, please calibrate the robot first while on the stand!**
 
-`ros2 launch ucsd_robocar_navigation_pkg camera_nav.launch.py`
+`ros2 launch ucsd_robocar_nav2_pkg camera_nav.launch.py`
 
 <div align="center">
 
