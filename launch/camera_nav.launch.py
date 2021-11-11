@@ -14,7 +14,7 @@ def generate_launch_description():
     nav_package = 'ucsd_robocar_nav2_pkg'
     lane_detection2_package = 'ucsd_robocar_lane_detection2_package_pkg'
     all_components_launch = 'all_components.launch.py'
-    camera_nav_launch = camera_nav.launch.py
+    camera_nav_launch = 'camera_nav.launch.py'
 
     ld = LaunchDescription()
     components_launch = IncludeLaunchDescription(
