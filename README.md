@@ -178,13 +178,12 @@ All the details for this package about all the nodes, topics and launch files ar
 
 All the details for this package about all the nodes, topics and launch files are exaplained in **explcit** detail <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_actuator2_pkg" >**here**</a> from its official git repo. **HIGHLY RECOMMENDED TO GO THROUGH THE README TO UNDERSTAND HOW TO USE IT.**
 
-| Nodes |  Msg Type | Subscribed Topics |
-| ------ | ------ | ------ |
-| adafruit_steering_node | std_msgs.msg.Float32 | /steering |
-| adafruit_throttle_node | std_msgs.msg.Float32 | /throttle |
-| vesc_steering_node     | std_msgs.msg.Float32 | /steering |
-| vesc_rpm_node          | std_msgs.msg.Float32 | /throttle |
-
+| Nodes |  Msg Type | Subscribed Topics | info |
+| ------ | ------ | ------ | ------ |
+| adafruit_steering_node | std_msgs.msg.Float32 | /steering | value range: [-1,1] |
+| adafruit_throttle_node | std_msgs.msg.Float32 | /throttle | value range: [-1,1] |
+| vesc_steering_node     | std_msgs.msg.Float32 | /steering | value range: [-1,1] |
+| vesc_rpm_node          | std_msgs.msg.Float32 | /throttle | value range: [-1,1] |
 
 <div align="center">
 
