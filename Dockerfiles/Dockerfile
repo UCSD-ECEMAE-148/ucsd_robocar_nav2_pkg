@@ -101,10 +101,12 @@ RUN mkdir -p /home/projects/actuator_ws/src
 
 # Lidar inventory
 RUN mkdir -p /home/projects/sensor_ws/src/lidars/bpearl/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/rplidar/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/rplidar/ros1/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/rplidar/ros2/src
 RUN mkdir -p /home/projects/sensor_ws/src/lidars/livox/src
 RUN mkdir -p /home/projects/sensor_ws/src/lidars/sicktim/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/ros1/src
+RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/ros2/src
 
 # Camera inventory
 RUN mkdir -p /home/projects/sensor_ws/src/cameras/zed/src
@@ -146,7 +148,7 @@ RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
 #
 # Get RPLidar --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/rplidar/src
+WORKDIR /home/projects/sensor_ws/src/lidars/rplidar/ros2/src
 RUN git clone https://github.com/youngday/rplidar_ros2.git
 WORKDIR /home/projects/sensor_ws/src/lidars/rplidar
 RUN [\
@@ -155,6 +157,20 @@ RUN [\
     "source /opt/ros/foxy/setup.bash && \
     colcon build && \
     source install/setup.bash"\
+    ]
+
+#
+# Get RPLidar --ROS1
+#
+WORKDIR /home/projects/sensor_ws/src/lidars/rplidar/ros1/src
+RUN git clone https://github.com/Slamtec/rplidar_ros.git
+WORKDIR /home/projects/sensor_ws/src/lidars/rplidar
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/noetic/setup.bash && \
+    catkin_make && \
+    source devel/setup.bash"\
     ]
 
 
@@ -192,7 +208,7 @@ RUN [\
 #
 # Get LD06 lidar --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06/src
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros2/src
 RUN git clone https://github.com/linorobot/ldlidar.git
 WORKDIR /home/projects/sensor_ws/src/lidars/ld06
 RUN [\
@@ -202,6 +218,21 @@ RUN [\
     rosdep update && rosdep install --from-path src --ignore-src -y && \
     colcon build && \
     source install/setup.bash"\
+    ]
+
+#
+# Get LD06 lidar --ROS1
+#
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros1/src
+RUN git clone https://github.com/AlessioMorale/ld06_lidar.git
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/noetic/setup.bash && \
+    rosdep update && rosdep install --from-path src --ignore-src -y && \
+    catkin_make && \
+    source devel/setup.bash"\
     ]
 
 
