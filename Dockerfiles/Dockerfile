@@ -80,7 +80,8 @@ RUN apt-get update && \
     firefox \
     git-all \
     cheese \
-    jstest-gtk
+    jstest-gtk \
+    joystick
 
 
 #
