@@ -31,6 +31,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-message-filters \
     ros-foxy-image-transport \
     ros-foxy-sick-scan2 \
+    ros-foxy-teleop-twist-joy \
+    ros-foxy-joy \
+    ros-foxy-joy-teleop \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -65,7 +68,7 @@ RUN apt-get update && apt-get install -y \
         ros-noetic-joy \
         ros-noetic-joy-teleop \
         ros-noetic-realsense2-camera \
-        ros-noetic-realsense2-description &&\
+        ros-noetic-realsense2-description && \
     rm -rf /var/lib/apt/lists/*
 
 #
