@@ -31,10 +31,10 @@ def generate_launch_description():
     #         )
     #     )
 
-    vesc_twist_node=Node(
-        package=actuator_pkg,
-        node_executable='vesc_twist_node',
-        name='vesc_twist_node')
+    # vesc_twist_node=Node(
+    #     package=actuator_pkg,
+    #     node_executable='vesc_twist_node',
+    #     name='vesc_twist_node')
 
     joy_node=Node(
         package='joy',
