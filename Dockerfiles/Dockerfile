@@ -61,13 +61,16 @@ RUN apt-get update && apt-get install -y \
         ros-noetic-razor-imu-9dof \
         ros-noetic-driver-base \
         ros-noetic-map-server \
-        ros-noetic-realsense2-camera 
+        ros-noetic-teleop-twist-joy \
+        ros-noetic-joy \
+        ros-noetic-joy-teleop \
+        ros-noetic-realsense2-camera \
         ros-noetic-realsense2-description &&\
     rm -rf /var/lib/apt/lists/*
 
 #
 # install useful packages
-#
+# 
 WORKDIR /
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
