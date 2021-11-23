@@ -10,10 +10,12 @@ from launch_ros.actions import PushRosNamespace
 import yaml
 
 
+
 def generate_launch_description():
     some_config = 'joy_teleop.yaml'
     nav_pkg ='ucsd_robocar_nav2_pkg'
-    all_components_launch = 'all_components.launch.py'
+    actuator_pkg ='ucsd_robocar_actuator2_pkg'
+    # all_components_launch = 'all_components.launch.py'
     
     ld = LaunchDescription()
     config = os.path.join(
@@ -21,13 +23,18 @@ def generate_launch_description():
         'config',
         some_config)
     
-    components_launch = IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                os.path.join(
-                    get_package_share_directory(nav_package),
-                    all_components_launch)
-            )
-        )
+    # components_launch = IncludeLaunchDescription(
+    #         PythonLaunchDescriptionSource(
+    #             os.path.join(
+    #                 get_package_share_directory(nav_package),
+    #                 all_components_launch)
+    #         )
+    #     )
+
+    vesc_twist_node=Node(
+        package=actuator_pkg,
+        node_executable='vesc_twist_node',
+        name='vesc_twist_node')
 
     joy_node=Node(
         package='joy',
@@ -43,7 +50,8 @@ def generate_launch_description():
         output='screen',
         parameters = [config])
 
-    ld.add_action(components_launch)
+    # ld.add_action(components_launch)
+    ld.add_action(vesc_twist_node)
     ld.add_action(joy_node)
     ld.add_action(joy_teleop_twist_node)
     return ld
