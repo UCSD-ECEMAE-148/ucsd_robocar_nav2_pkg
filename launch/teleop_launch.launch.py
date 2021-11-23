@@ -31,10 +31,10 @@ def generate_launch_description():
     #         )
     #     )
 
-    # vesc_twist_node=Node(
-    #     package=actuator_pkg,
-    #     node_executable='vesc_twist_node',
-    #     name='vesc_twist_node')
+    vesc_twist_node=Node(
+        package=actuator_pkg,
+        node_executable='vesc_twist_node',
+        name='vesc_twist_node')
 
     joy_node=Node(
         package='joy',
@@ -51,7 +51,7 @@ def generate_launch_description():
         parameters = [config])
 
     # ld.add_action(components_launch)
-    # ld.add_action(vesc_twist_node)
+    ld.add_action(vesc_twist_node)
     ld.add_action(joy_node)
     ld.add_action(joy_teleop_twist_node)
     return ld
