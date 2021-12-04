@@ -17,7 +17,11 @@ def generate_launch_description():
     cal_node_name = 'calibration_node'
     calibration_file = 'ros_racer_calibration.yaml'
 
-
+    config = os.path.join(
+        get_package_share_directory(lane_detection2_package),
+        'config',
+        calibration_file)
+    
     ld = LaunchDescription()
     components_launch = IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
@@ -27,11 +31,6 @@ def generate_launch_description():
             )
         )
     
-    config = os.path.join(
-        get_package_share_directory(lane_detection2_package),
-        'config',
-        calibration_file)
-
     calibration_node = Node(
         package=lane_detection2_package,
         executable=cal_node_name,
