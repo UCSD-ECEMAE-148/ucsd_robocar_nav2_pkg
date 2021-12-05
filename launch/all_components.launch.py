@@ -36,7 +36,7 @@ def update_packages(packages_info_path):
 
 
 def generate_a_launch_description(some_package, some_launch, new_topic_name):
-    return adding_a_action([
+    return LaunchDescription([
     DeclareLaunchArgument(
             'topic_name',
             default_value = 'default_value',
