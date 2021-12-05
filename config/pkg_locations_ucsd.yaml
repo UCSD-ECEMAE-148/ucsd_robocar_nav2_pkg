@@ -20,9 +20,11 @@ webcam: ['ucsd_robocar_sensor2_pkg', 'camera_webcam.launch.py', 'camera', '/came
 intel455: ['ucsd_robocar_sensor2_pkg', 'camera_intel455.launch.py', 'camera', '/camera/color/image_raw']
 
 # Actuators
-vesc_steering: ['ucsd_robocar_actuator2_pkg', 'vesc_steering.launch.py','motor', '/steering']
-vesc_throttle: ['ucsd_robocar_actuator2_pkg', 'vesc_throttle.launch.py','motor', '/throttle']
-adafruit_steering: ['ucsd_robocar_actuator2_pkg', 'adafruit_steering.launch.py','motor', '/steering']
-adafruit_throttle: ['ucsd_robocar_actuator2_pkg', 'adafruit_throttle.launch.py','motor', '/throttle']
+vesc_twist: ['ucsd_robocar_actuator2_pkg', 'vesc_twist.launch.py','motor', '/cmd_vel']
+adafruit_twist: ['ucsd_robocar_actuator2_pkg', 'adafruit_twist.launch.py','motor', '/cmd_vel']
+#vesc_steering: ['ucsd_robocar_actuator2_pkg', 'vesc_steering.launch.py','motor', '/steering']
+#vesc_throttle: ['ucsd_robocar_actuator2_pkg', 'vesc_throttle.launch.py','motor', '/throttle']
+#adafruit_steering: ['ucsd_robocar_actuator2_pkg', 'adafruit_steering.launch.py','motor', '/steering']
+#adafruit_throttle: ['ucsd_robocar_actuator2_pkg', 'adafruit_throttle.launch.py','motor', '/throttle']
 esp32: ['ucsd_robocar_actuator2_pkg', 'esp32.launch.py','motor', '/esp32/throttle']
 stm32: ['ucsd_robocar_actuator2_pkg', 'stm32.launch.py','motor', '/stm32/throttle']
