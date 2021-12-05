@@ -36,7 +36,6 @@ def update_packages(packages_info_path):
 
 
 def generate_a_launch_description(some_package, some_launch, new_topic_name):
-
     return LaunchDescription([
     DeclareLaunchArgument(
             'topic_name',
@@ -62,7 +61,7 @@ def generate_launch_description():
         component_type = my_packages_dict[key][2]
         new_topic_name = my_packages_dict[key][3]
         try:
-            ld.add_action(generate_a_launch_description(pkg_name, launch_name, new_topic_name))
+            ld = generate_a_launch_description(pkg_name, launch_name, new_topic_name)
         except FileNotFoundError:
             get_logger().info(f"Could not start: {launch_name} from {pkg_name}")
     return ld
