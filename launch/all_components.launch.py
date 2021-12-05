@@ -65,4 +65,5 @@ def generate_launch_description():
             ld.add_action(generate_a_launch_description(pkg_name, launch_name, new_topic_name))
         except FileNotFoundError:
             get_logger().info(f"Could not start: {launch_name} from {pkg_name}")
+        get_logger().info(f"Trying to start: {launch_name} from {pkg_name}")
     return ld
