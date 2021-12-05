@@ -62,6 +62,9 @@ def generate_launch_description():
         component_type = my_packages_dict[key][2]
         new_topic_name = my_packages_dict[key][3]
         # ld_list = []
-        ld.add_action(generate_a_launch_description(pkg_name, launch_name, new_topic_name))
+        try:
+            ld.add_action(generate_a_launch_description(pkg_name, launch_name, new_topic_name))
+        except:
+            pass
         print(f"Trying to start: {launch_name} from {pkg_name}")
     return ld
