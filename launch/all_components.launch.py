@@ -55,15 +55,13 @@ def generate_a_launch_description(some_package, some_launch, new_topic_name):
 
 def generate_launch_description():
     my_packages_dict = update_packages(packages_info_path)
+    ld = LaunchDescription()
     for key in my_packages_dict:
         pkg_name = my_packages_dict[key][0]
         launch_name = my_packages_dict[key][1]
         component_type = my_packages_dict[key][2]
         new_topic_name = my_packages_dict[key][3]
-        ld = LaunchDescription()
-        try:
-            ld.add_action(generate_a_launch_description(pkg_name, launch_name, new_topic_name))
-        except FileNotFoundError:
-            get_logger().info(f"Could not start: {launch_name} from {pkg_name}")
+        # ld_list = []
+        ld.add_action(generate_a_launch_description(pkg_name, launch_name, new_topic_name))
         print(f"Trying to start: {launch_name} from {pkg_name}")
     return ld
