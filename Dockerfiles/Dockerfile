@@ -102,37 +102,45 @@ RUN mkdir -p /home/projects/ros1_ws/src
 # f110_ws
 RUN mkdir -p /home/projects/f110_ws/src
 # Sensor pkg 
-RUN mkdir -p /home/projects/sensor_ws/src
-# Actuator pkg
-RUN mkdir -p /home/projects/actuator_ws/src
+RUN mkdir -p /home/projects/sensor1_ws/src
+RUN mkdir -p /home/projects/sensor2_ws/src
 
+##### ROS1 Sensors #####
 # Lidar inventory
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/bpearl/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/rplidar/ros1/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/rplidar/ros2/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/livox/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/sicktim/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/ros1/src
-RUN mkdir -p /home/projects/sensor_ws/src/lidars/ld06/ros2/src
+RUN mkdir -p /home/projects/sensor1_ws/src/lidars/rplidar/ros1/src
+RUN mkdir -p /home/projects/sensor1_ws/src/lidars/ld06/ros1/src
 
 # Camera inventory
-RUN mkdir -p /home/projects/sensor_ws/src/cameras/zed/src
-RUN mkdir -p /home/projects/sensor_ws/src/cameras/intelD455/src
-RUN mkdir -p /home/projects/sensor_ws/src/cameras/intelSDK/src
-RUN mkdir -p /home/projects/sensor_ws/src/cameras/oakd/src
 
 # IMU inventory
-RUN mkdir -p /home/projects/sensor_ws/src/imu/artemis/src
 
 # GPS inventory
-RUN mkdir -p /home/projects/sensor_ws/src/gps/ublox/src
+
+##### ROS2 Sensors #####
+# Lidar inventory
+RUN mkdir -p /home/projects/sensor2_ws/src/lidars/bpearl/src
+RUN mkdir -p /home/projects/sensor2_ws/src/lidars/rplidar/ros2/src
+RUN mkdir -p /home/projects/sensor2_ws/src/lidars/livox/src
+RUN mkdir -p /home/projects/sensor2_ws/src/lidars/sicktim/src
+RUN mkdir -p /home/projects/sensor2_ws/src/lidars/ld06/ros2/src
+
+# Camera inventory
+RUN mkdir -p /home/projects/sensor2_ws/src/cameras/zed/src
+RUN mkdir -p /home/projects/sensor2_ws/src/cameras/intelD455/src
+RUN mkdir -p /home/projects/sensor2_ws/src/cameras/intelSDK/src
+RUN mkdir -p /home/projects/sensor2_ws/src/cameras/oakd/src
+
+# IMU inventory
+
+# GPS inventory
+RUN mkdir -p /home/projects/sensor2_ws/src/gps/ublox/src
 
 
 
 #
 # Get RS Bpearl --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/bpearl/src
+WORKDIR /home/projects/sensor2_ws/src/lidars/bpearl/src
 RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
     cd rslidar_sdk && \
     git submodule init && \
@@ -142,7 +150,7 @@ RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
 # TODO: FIX CONFIG FILES TO COMPILE WITH COLCON
 ###
 
-#WORKDIR /home/projects/sensor_ws/lidars/rslidar
+#WORKDIR /home/projects/sensor2_ws/lidars/rslidar
 #RUN [\
 #    "/bin/bash", \
 #    "-c", \
@@ -155,9 +163,9 @@ RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
 #
 # Get RPLidar --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/rplidar/ros2/src
+WORKDIR /home/projects/sensor2_ws/src/lidars/rplidar/ros2/src
 RUN git clone https://github.com/youngday/rplidar_ros2.git
-WORKDIR /home/projects/sensor_ws/src/lidars/rplidar
+WORKDIR /home/projects/sensor2_ws/src/lidars/rplidar
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -169,9 +177,9 @@ RUN [\
 #
 # Get RPLidar --ROS1
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/rplidar/ros1/src
+WORKDIR /home/projects/sensor1_ws/src/lidars/rplidar/ros1/src
 RUN git clone https://github.com/Slamtec/rplidar_ros.git
-WORKDIR /home/projects/sensor_ws/src/lidars/rplidar
+WORKDIR /home/projects/sensor1_ws/src/lidars/rplidar
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -184,9 +192,9 @@ RUN [\
 #
 # Get livox --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/livox/src
+WORKDIR /home/projects/sensor2_ws/src/lidars/livox/src
 RUN git clone https://github.com/Livox-SDK/livox_ros2_driver.git
-WORKDIR /home/projects/sensor_ws/src/lidars/livox
+WORKDIR /home/projects/sensor2_ws/src/lidars/livox
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -199,9 +207,9 @@ RUN [\
 #
 # Get SickTim5xx --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/sicktim/src
+WORKDIR /home/projects/sensor2_ws/src/lidars/sicktim/src
 RUN git clone https://github.com/SICKAG/sick_scan2.git
-WORKDIR /home/projects/sensor_ws/src/lidars/sicktim
+WORKDIR /home/projects/sensor2_ws/src/lidars/sicktim
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -215,9 +223,9 @@ RUN [\
 #
 # Get LD06 lidar --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros2/src
+WORKDIR /home/projects/sensor2_ws/src/lidars/ld06/ros2/src
 RUN git clone https://github.com/linorobot/ldlidar.git
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros2
+WORKDIR /home/projects/sensor2_ws/src/lidars/ld06/ros2
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -230,9 +238,9 @@ RUN [\
 #
 # Get LD06 lidar --ROS1
 #
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros1/src
+WORKDIR /home/projects/sensor1_ws/src/lidars/ld06/ros1/src
 RUN git clone https://github.com/AlessioMorale/ld06_lidar.git
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros1
+WORKDIR /home/projects/sensor1_ws/src/lidars/ld06/ros1
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -246,9 +254,9 @@ RUN [\
 #
 # Get Intel SDK
 #
-WORKDIR /home/projects/sensor_ws/src/cameras/intelSDK/src
+WORKDIR /home/projects/sensor2_ws/src/cameras/intelSDK/src
 RUN git clone -b ros2debian https://github.com/IntelRealSense/librealsense
-#WORKDIR /home/projects/sensor_ws/src/cameras/intelSDK
+#WORKDIR /home/projects/sensor2_ws/src/cameras/intelSDK
 #RUN [\
 #    "/bin/bash", \
 #    "-c", \
@@ -262,9 +270,9 @@ RUN git clone -b ros2debian https://github.com/IntelRealSense/librealsense
 #
 # Get Intel D455 --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/cameras/intelD455/src
+WORKDIR /home/projects/sensor2_ws/src/cameras/intelD455/src
 RUN git clone -b foxy https://github.com/IntelRealSense/realsense-ros.git
-#WORKDIR /home/projects/sensor_ws/src/cameras/intelD455
+#WORKDIR /home/projects/sensor2_ws/src/cameras/intelD455
 #RUN [\
 #    "/bin/bash", \
 #    "-c", \
@@ -277,9 +285,9 @@ RUN git clone -b foxy https://github.com/IntelRealSense/realsense-ros.git
 #
 # Get OAK-D --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/cameras/oak/src
+WORKDIR /home/projects/sensor2_ws/src/cameras/oak/src
 RUN git clone https://github.com/tiiuae/depthai_ctrl.git
-#WORKDIR /home/projects/sensor_ws/src/cameras/oak
+#WORKDIR /home/projects/sensor2_ws/src/cameras/oak
 #RUN [\
 #    "/bin/bash", \
 #    "-c", \
@@ -291,9 +299,9 @@ RUN git clone https://github.com/tiiuae/depthai_ctrl.git
 #
 # Get Ublox GPS --ROS2
 #
-WORKDIR /home/projects/sensor_ws/src/gps/ublox/src
+WORKDIR /home/projects/sensor2_ws/src/gps/ublox/src
 RUN git clone -b foxy-devel https://github.com/KumarRobotics/ublox.git
-WORKDIR /home/projects/sensor_ws/src/gps/ublox
+WORKDIR /home/projects/sensor2_ws/src/gps/ublox
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -419,6 +427,6 @@ RUN [\
 
 
 #
-# Place user in ros2_ws
+# Place user in projects
 #
-WORKDIR /home/projects/ros2_ws/
+WORKDIR /home/projects/
