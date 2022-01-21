@@ -217,7 +217,7 @@ RUN [\
 #
 WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros2/src
 RUN git clone https://github.com/linorobot/ldlidar.git
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros2
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -232,7 +232,7 @@ RUN [\
 #
 WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros1/src
 RUN git clone https://github.com/AlessioMorale/ld06_lidar.git
-WORKDIR /home/projects/sensor_ws/src/lidars/ld06
+WORKDIR /home/projects/sensor_ws/src/lidars/ld06/ros1
 RUN [\
     "/bin/bash", \
     "-c", \
