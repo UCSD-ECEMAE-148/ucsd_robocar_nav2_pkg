@@ -22,14 +22,6 @@ def generate_launch_description():
         get_package_share_directory(nav_pkg),
         'config',
         some_config)
-    
-    # components_launch = IncludeLaunchDescription(
-    #         PythonLaunchDescriptionSource(
-    #             os.path.join(
-    #                 get_package_share_directory(nav_package),
-    #                 all_components_launch)
-    #         )
-    #     )
 
     vesc_twist_node=Node(
         package=actuator_pkg,
