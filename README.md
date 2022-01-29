@@ -42,7 +42,7 @@ Some jetsons may not have this enabled, so if needed please read the steps <a hr
 
 </div>
 
-1. Pull docker image <a href="https://hub.docker.com/repository/docker/djnighti/ucsd_robocar" >**here**</a> for this repo. The docker image contains all dependecies for plug-n-play use and also provides neccessary instructions for how to run the docker container.
+1. Pull docker image <a href="https://hub.docker.com/r/djnighti/ucsd_robocar" >**here**</a> for this repo. The docker image contains all dependecies for plug-n-play use and also provides neccessary instructions for how to run the docker container.
 2. Make sure that the [**car_config**](#car_config) has been updated to reflect your specific cars configuration of sensors and actuators. Once this updated, make sure to recompile the packages in the ros2_ws.
 3. Calibrate the camera, throttle and steering values using the [**calibration_node**](#calibration_node)
 
