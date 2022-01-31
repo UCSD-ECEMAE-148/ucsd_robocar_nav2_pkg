@@ -159,8 +159,8 @@ All the details for this package about all the nodes, topics and launch files ar
 | Nodes | Subscribed Topics | Published Topics |
 | ------ | ------ | ------ |
 | lane_detection_node | /camera/color/image_raw | /centroid |
-| lane_guidance_node  | /centroid               | /steering **and** /throttle |
-| calibration_node    | /camera/color/image_raw | /steering **and** /throttle  |
+| lane_guidance_node  | /centroid               | /cmd_vel |
+| calibration_node    | /camera/color/image_raw | /cmd_vel  |
 
 ### ucsd_robocar_sensor2_pkg
 
@@ -184,6 +184,8 @@ All the details for this package about all the nodes, topics and launch files ar
 | adafruit_throttle_node | std_msgs.msg.Float32 | /throttle | value range: [-1,1] |
 | vesc_steering_node     | std_msgs.msg.Float32 | /steering | value range: [-1,1] |
 | vesc_rpm_node          | std_msgs.msg.Float32 | /throttle | value range: [-1,1] |
+| adafruit_twist_node    | geometry_msgs.msg.Twist | /cmd_vel | linear.x (forwards/backwards) angular.z (steering) ranges: [-1,1] |
+| vesc_twist_node        | geometry_msgs.msg.Twist | /cmd_vel | linear.x (forwards/backwards) angular.z (steering) ranges: [-1,1] |
 
 <div align="center">
 
