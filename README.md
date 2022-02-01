@@ -135,7 +135,7 @@ stm32: ['ucsd_robocar_actuator2_pkg', 'stm32.launch.py','motor', '/stm32/throttl
 
 ### **ros_racer_calibration**
 
-- Associated package: [**ucsd_robocar_lane_detection2_pkg**](#ucsd-robocar-lane-detection2-pkg)
+- Associated package: [**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg)
 - Associated file: **ros_racer_calibration.yaml**
 
 See details <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#ros_racer_calibration" >**here**</a> that explain this config file.
@@ -199,21 +199,21 @@ This file will launch all the sensors and actuators specified as **active** in [
 
 #### **camera navigation calibration**
 
-- Associated package: [**ucsd_robocar_lane_detection2_pkg**](#ucsd-robocar-lane-detection2-pkg)
+- Associated package: [**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg)
 - Associated file: **camera_nav_calibration.launch.py**
 - Associated nodes: **lane_detection_node** and **nodes for camera sensor and actuators** (which are variables set in [**car_config**](#car_config))
 
-This file will launch the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
+This file will launch the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd_robocar_lane_detection2_pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
 
 `ros2 launch ucsd_robocar_nav2_pkg camera_nav_calibration.launch.py`
 
 #### **camera navigation**
 
-- Associated package: [**ucsd_robocar_lane_detection2_pkg**](#ucsd-robocar-lane-detection2-pkg)
+- Associated package: [**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg)
 - Associated file: **camera_nav.launch.py**
 - Associated nodes: **lane_detection_node**, **lane_guidance_node** and **nodes for camera sensor and actuators** (which are variables set in [**car_config**](#car_config))
 
-This file will launch both the **lane_detection_node** and **lane_guidance_node** and load the parameters determined using the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd-robocar-lane-detection2-pkg) and launch [**all components**](#all_components_launch_py)
+This file will launch both the **lane_detection_node** and **lane_guidance_node** and load the parameters determined using the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd_robocar_lane_detection2_pkg) and launch [**all components**](#all_components_launch_py)
 
 
 **Before launching, please calibrate the robot first while on the stand!**
@@ -239,7 +239,7 @@ For help with using ROS in the terminal and in console scripts, check out this g
 
 </div>
 
-[**ucsd_robocar_lane_detection2_pkg**](#ucsd-robocar-lane-detection2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#troubleshooting" >here</a>
+[**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#troubleshooting" >here</a>
 
 [**ucsd_robocar_sensor2_pkg**](#ucsd-robocar-sensor2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_sensor2_pkg#troubleshooting" >here</a>
 
