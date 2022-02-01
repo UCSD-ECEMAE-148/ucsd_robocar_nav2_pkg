@@ -203,7 +203,7 @@ This file will launch all the sensors and actuators specified as **active** in [
 - Associated file: **camera_nav_calibration.launch.py**
 - Associated nodes: **lane_detection_node** and **nodes for camera sensor and actuators** (which are variables set in [**car_config**](#car_config))
 
-This file will launch the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd_robocar_lane_detection2_pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
+This file will launch the **calibration_node** from [**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg) as well as [**all components**](#all_components_launch_py) from this package (ucsd_robocar_nav2_pkg). 
 
 `ros2 launch ucsd_robocar_nav2_pkg camera_nav_calibration.launch.py`
 
@@ -213,7 +213,7 @@ This file will launch the **calibration_node** from [ucsd_robocar_lane_detection
 - Associated file: **camera_nav.launch.py**
 - Associated nodes: **lane_detection_node**, **lane_guidance_node** and **nodes for camera sensor and actuators** (which are variables set in [**car_config**](#car_config))
 
-This file will launch both the **lane_detection_node** and **lane_guidance_node** and load the parameters determined using the **calibration_node** from [ucsd_robocar_lane_detection2_pkg](#ucsd_robocar_lane_detection2_pkg) and launch [**all components**](#all_components_launch_py)
+This file will launch both the **lane_detection_node** and **lane_guidance_node** and load the parameters determined using the **calibration_node** from [**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg) and launch [**all components**](#all_components_launch_py)
 
 
 **Before launching, please calibrate the robot first while on the stand!**
@@ -230,7 +230,7 @@ This file will launch both the **lane_detection_node** and **lane_guidance_node*
 
 For help with using ROS in the terminal and in console scripts, check out this google doc below to see tables of ROS commands and plenty of examples of using ROS in console scripts.
 
-- <a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >ROS2</a>
+<a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >** ROS2 Guide Book **</a>
 
 
 <div align="center">
