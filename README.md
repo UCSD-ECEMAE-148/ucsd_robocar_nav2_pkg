@@ -230,7 +230,7 @@ This file will launch both the **lane_detection_node** and **lane_guidance_node*
 
 For help with using ROS in the terminal and in console scripts, check out this google doc below to see tables of ROS commands and plenty of examples of using ROS in console scripts.
 
-<a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >** ROS2 Guide Book **</a>
+<a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >**ROS2 Guide Book**</a>
 
 
 <div align="center">
