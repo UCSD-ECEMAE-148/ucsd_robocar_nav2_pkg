@@ -23,12 +23,6 @@
   - [**Tools**](#tools)
     - [ROS1&2 Guide Books](#ros12-guide-books)
   - [**Troubleshooting**](#troubleshooting)
-  - [**Demonstration videos**](#demonstration-videos)
-    - [Lane detection example with yellow filter](#lane-detection-example-with-yellow-filter)
-    - [Blue color detection](#blue-color-detection)
-    - [Yellow color detection and line width specification](#yellow-color-detection-and-line-width-specification)
-    - [Throttle and steering](#throttle-and-steering)
-    - [Manipulating image dimensions](#manipulating-image-dimensions)
 
 ## **Enable X11 forwarding**
 
@@ -254,61 +248,3 @@ For help with using ROS in the terminal and in console scripts, check out these 
 
 
 <div align="center">
-
-## **Demonstration videos** 
-
-</div>
-
-<div align="center">
-
-#### Lane detection example with yellow filter
-
-[![lane detection example with yellow filter](https://j.gifs.com/6WRqXN.gif)](https://youtu.be/f4VrncQ7HU)
-
-</div>
-
-<div align="center">
-
-#### Number of lines to detect
-[![Number of lines to detect](https://j.gifs.com/qQ7Lvk.gif)](https://youtu.be/5AVL68BTD0U)
-
-</div>
-
-<div align="center">
-
-#### Error threshold
-[![Error threshold](https://j.gifs.com/k28Xmv.gif)](https://youtu.be/ied1TDvpDK4)
-
-</div>
-
-<div align="center">
-
-#### Blue color detection
-
-[![Blue color detection](https://j.gifs.com/PjZoj6.gif)](https://youtu.be/c9rkRHGGea0)
-
-</div>
-
-<div align="center">
-
-#### Yellow color detection and line width specification
-
-[![Yellow color detection and line width specification](https://j.gifs.com/BrLJro.gif)](https://youtu.be/l2Ngtd461DY)
-
-</div>
-
-<div align="center">
-
-#### Throttle and steering
-
-[![Throttle and steering](https://j.gifs.com/362n6p.gif)](https://youtu.be/lhYzs5v6jtI)
-
-</div>
-
-<div align="center">
-
-#### Manipulating image dimensions
-
-[![Manipulating image dimensions](https://j.gifs.com/lR5oR1.gif)](https://youtu.be/_DhG6dduYPs)
-
-</div>
