@@ -9,7 +9,7 @@ oakd: 0
 zed: 0
 artemis: 0
 ublox: 0
-vesc: 0
+vesc: 1
 adafruit: 0
 esp32: 0
 stm32: 0
