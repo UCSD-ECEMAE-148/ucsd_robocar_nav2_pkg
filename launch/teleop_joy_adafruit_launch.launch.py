@@ -25,19 +25,19 @@ def generate_launch_description():
 
     adafruit_twist_node=Node(
         package=actuator_pkg,
-        node_executable='adafruit_twist_node',
+        executable='adafruit_twist_node',
         name='adafruit_twist_node')
 
     joy_node=Node(
         package='joy',
-        node_executable='joy_node',
+        executable='joy_node',
         name='joy_node',
         output='screen',
         parameters = [config])
 
     joy_teleop_twist_node=Node(
         package='teleop_twist_joy', 
-        node_executable='teleop_node',
+        executable='teleop_node',
         name='teleop_twist_joy_node',
         output='screen',
         parameters = [config])
