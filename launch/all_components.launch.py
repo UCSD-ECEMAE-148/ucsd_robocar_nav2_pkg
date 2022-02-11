@@ -9,8 +9,11 @@ from launch_ros.actions import Node
 from launch_ros.actions import PushRosNamespace
 import yaml
 
-car_parameter_input_path = str(os.path.dirname(__file__) + '/car_config.yaml')
-packages_info_path = str(os.path.dirname(__file__) + '/pkg_locations_ucsd.yaml')
+# car_parameter_input_path = str(os.path.dirname(__file__) + '/car_config.yaml')
+# packages_info_path = str(os.path.dirname(__file__) + '/pkg_locations_ucsd.yaml')
+
+car_parameter_input_path = '/home/projects/ros2_ws/src/ucsd_robocar_hub2/ucsd_robocar_nav2_pkg/config/car_config.yaml'
+packages_info_path = '/home/projects/ros2_ws/src/ucsd_robocar_hub2/ucsd_robocar_nav2_pkg/config/pkg_locations_ucsd.yaml'
 
 def update_parameters(car_parameter_input_path):
         with open(car_parameter_input_path, "r") as file:
