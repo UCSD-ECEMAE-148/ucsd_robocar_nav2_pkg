@@ -46,6 +46,7 @@ def generate_a_launch_description(some_package, some_launch, new_topic_name):
             PythonLaunchDescriptionSource(
                 os.path.join(
                     get_package_share_directory(some_package),
+                    'launch',
                     some_launch)
             ),
             launch_arguments = {'topic_name': new_topic_name}.items()
