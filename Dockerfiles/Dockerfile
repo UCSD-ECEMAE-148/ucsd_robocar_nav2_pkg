@@ -34,8 +34,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-teleop-twist-joy \
     ros-foxy-joy \
     ros-foxy-joy-teleop \
+    ros-foxy-rviz-default-plugins \
+    ros-foxy-rviz-rendering \
     && rm -rf /var/lib/apt/lists/*
 
+
+# Not sure if these are needed...
+#    ros-foxy-rviz2 \
+#    ros-foxy-rviz-common \
 
 #
 # intel debian packages
