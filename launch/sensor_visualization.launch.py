@@ -17,7 +17,7 @@ def generate_launch_description():
     config_file = 'sensor_visualization.rviz'
     
     config = os.path.join(
-        get_package_share_directory(lane_detection2_package),
+        get_package_share_directory(pkg_name),
         'config',
         config_file)
     ld = LaunchDescription()
