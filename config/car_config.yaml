@@ -1,16 +1,26 @@
+# Lidars
 sick: 0
 livox: 0
 bpearl: 0
 rp_lidar: 0
 ld06: 1
+
+# Cameras
 webcam: 1
 intelD455: 0
 oakd: 0
 zed: 0
+
+# IMU
 artemis: 0
+
+# GPS
 ublox: 0
+
+# Actuation
 vesc: 1
 adafruit: 0
+adafruit_servo: 0
 esp32: 0
 stm32: 0
 bldc_sensor: 0
