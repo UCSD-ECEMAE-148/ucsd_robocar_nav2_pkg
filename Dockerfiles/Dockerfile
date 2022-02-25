@@ -27,6 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-ros1-bridge \
     ros-foxy-realsense2-camera \
     ros-foxy-realsense2-camera-msgs \
+    ros-foxy-realsense2-camera-description \
     ros-foxy-librealsense2 \ 
     ros-foxy-message-filters \
     ros-foxy-image-transport \
