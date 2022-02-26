@@ -19,7 +19,7 @@ def generate_launch_description():
     
     config = os.path.join(
         get_package_share_directory(pkg_name),
-        'config',
+        'rviz',
         config_file)
     ld = LaunchDescription()
 
@@ -36,7 +36,7 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         name='rviz2',
-        arguments=['-d', [config_file]])
+        arguments=['-d', [config]])
 
     ld.add_action(components_launch)
     ld.add_action(rviz2_node)
