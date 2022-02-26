@@ -36,7 +36,7 @@ def generate_launch_description():
         package='rviz2',
         executable='rviz2',
         name='rviz2',
-        arguments=['-d', [config]])
+        arguments=['-d', [config_file]])
 
     ld.add_action(components_launch)
     ld.add_action(rviz2_node)
