@@ -17,7 +17,7 @@ ublox: ['ucsd_robocar_sensor2_pkg', 'ublox.launch.py', 'gps','/gps_topic_name']
 
 # Cameras
 webcam: ['ucsd_robocar_sensor2_pkg', 'camera_webcam.launch.py', 'camera', '/camera/color/image_raw']
-intel455: ['ucsd_robocar_sensor2_pkg', 'camera_intel.launch.py', 'camera', '/camera/color/image_raw']
+intel: ['ucsd_robocar_sensor2_pkg', 'camera_intel.launch.py', 'camera', '/camera/color/image_raw']
 
 # Actuators
 vesc: ['ucsd_robocar_actuator2_pkg', 'vesc_twist.launch.py','motor', '/cmd_vel']
