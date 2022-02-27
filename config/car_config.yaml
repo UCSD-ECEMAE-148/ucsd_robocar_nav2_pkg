@@ -4,7 +4,7 @@ bpearl: 0
 rp_lidar: 0
 ld06: 1
 webcam: 1
-intelD455: 0
+intel: 0
 oakd: 0
 zed: 0
 artemis: 0
