@@ -17,6 +17,7 @@ def generate_launch_description():
     actuator_pkg ='ucsd_robocar_actuator2_pkg'
     lane_detection2_package ='ucsd_robocar_lane_detection2_pkg'
     calibration_file = 'ros_racer_calibration.yaml'
+    vesc_node_name = 'vesc_twist_node'
     # all_components_launch = 'all_components.launch.py'
     
     ld = LaunchDescription()
@@ -32,8 +33,8 @@ def generate_launch_description():
         calibration_file)
 
     vesc_twist_node = Node(
-        package=pkg,
-        executable=node_name,
+        package=lane_detection2_package,
+        executable=vesc_node_name,
         output='screen',
         remappings=[(original_topic_name,new_topic_name)],
         parameters=[vesc_config])
