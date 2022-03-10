@@ -15,6 +15,8 @@ def generate_launch_description():
     some_config = 'joy_teleop.yaml'
     nav_pkg ='ucsd_robocar_nav2_pkg'
     actuator_pkg ='ucsd_robocar_actuator2_pkg'
+    lane_detection2_package ='ucsd_robocar_lane_detection2_pkg'
+    calibration_file = 'ros_racer_calibration.yaml'
     # all_components_launch = 'all_components.launch.py'
     
     ld = LaunchDescription()
@@ -22,11 +24,19 @@ def generate_launch_description():
         get_package_share_directory(nav_pkg),
         'config',
         some_config)
+    
 
-    vesc_twist_node=Node(
-        package=actuator_pkg,
-        executable='vesc_twist_node',
-        name='vesc_twist_node')
+    vesc_config = os.path.join(
+        get_package_share_directory(lane_detection2_package),
+        'config',
+        calibration_file)
+
+    vesc_twist_node = Node(
+        package=pkg,
+        executable=node_name,
+        output='screen',
+        remappings=[(original_topic_name,new_topic_name)],
+        parameters=[vesc_config])
 
     joy_node=Node(
         package='joy',
