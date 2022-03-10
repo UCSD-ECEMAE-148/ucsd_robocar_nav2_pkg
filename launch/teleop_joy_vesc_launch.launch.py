@@ -36,7 +36,6 @@ def generate_launch_description():
         package=lane_detection2_package,
         executable=vesc_node_name,
         output='screen',
-        remappings=[(original_topic_name,new_topic_name)],
         parameters=[vesc_config])
 
     joy_node=Node(
