@@ -33,7 +33,7 @@ def generate_launch_description():
         calibration_file)
 
     vesc_twist_node = Node(
-        package=lane_detection2_package,
+        package=actuator_pkg,
         executable=vesc_node_name,
         output='screen',
         parameters=[vesc_config])
