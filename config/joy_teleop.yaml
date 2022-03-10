@@ -1,7 +1,7 @@
 joy_node:
   ros__parameters:
     dev: /dev/input/js0
-    deadzone: 0.4
+    deadzone: 0.35
     autorepeat_rate: 30.0
 
 teleop_twist_joy_node:
