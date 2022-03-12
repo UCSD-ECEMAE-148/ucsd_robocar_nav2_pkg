@@ -101,7 +101,11 @@ RUN apt-get update && \
     git-all \
     cheese \
     jstest-gtk \
-    joystick
+    joystick \
+    gedit \
+    gedit-plugin-multi-edit \
+    gedit-plugins \
+    
 
 
 #
