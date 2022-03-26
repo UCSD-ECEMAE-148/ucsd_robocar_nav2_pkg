@@ -174,12 +174,10 @@ All the details for this package about all the nodes, topics and launch files ar
 
 | Nodes |  Msg Type | Subscribed Topics | info |
 | ------ | ------ | ------ | ------ |
-| adafruit_steering_node | std_msgs.msg.Float32 | /steering | value range: [-1,1] |
-| adafruit_throttle_node | std_msgs.msg.Float32 | /throttle | value range: [-1,1] |
-| vesc_steering_node     | std_msgs.msg.Float32 | /steering | value range: [-1,1] |
-| vesc_rpm_node          | std_msgs.msg.Float32 | /throttle | value range: [-1,1] |
-| adafruit_twist_node    | geometry_msgs.msg.Twist | /cmd_vel | linear.x (forwards/backwards) angular.z (steering) ranges: [-1,1] |
 | vesc_twist_node        | geometry_msgs.msg.Twist | /cmd_vel | linear.x (forwards/backwards) angular.z (steering) ranges: [-1,1] |
+| adafruit_twist_node    | geometry_msgs.msg.Twist | /cmd_vel | linear.x (forwards/backwards) angular.z (steering) ranges: [-1,1] |
+| adafruit_servo_node    | std_msgs.msg.Float32 | /servo    | value range (degrees): [0,180] |
+| adafruit_continuous_servo_node | std_msgs.msg.Float32 | /continuous_servo | value range: [-1,1] |
 
 <div align="center">
 
