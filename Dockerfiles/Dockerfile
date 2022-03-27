@@ -83,6 +83,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-joy-teleop \
     ros-foxy-rviz-default-plugins \
     ros-foxy-rviz-rendering \
+    ros-foxy-ros2bag \
+    ros-foxy-rosbag2-converter-default-plugins \
+    ros-foxy-rosbag2-storage-default-plugins \
     && rm -rf /var/lib/apt/lists/*
 
 # Not sure if these are needed...
