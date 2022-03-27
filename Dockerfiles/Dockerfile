@@ -356,6 +356,25 @@ RUN pip3 install \
     groupadd -f -r gpio && \
     usermod -a -G gpio root
 
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - 
+# Get ROSBoard
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - 
+WORKDIR /
+RUN apt-get update
+RUN pip install tornado
+WORKDIR /home/projects/rosboard/src
+RUN git clone https://github.com/dheera/rosboard.git
+WORKDIR /home/projects/rosboard
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
+
+# http://localhost:8888
+
 #
 #
 ####################################################################################################################################################
