@@ -63,7 +63,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgtk-3-dev \
     libglfw3-dev \
     libgl1-mesa-dev \
-    libglu1-mesa-dev
+    libglu1-mesa-dev \
+    build-essential \
+    libgtk-3-dev
 
 # --------------------------------------------------------------------------------------------------------------------------------------------------
 # install ros2 packages
@@ -315,7 +317,28 @@ RUN git clone https://github.com/tiiuae/depthai_ctrl.git
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - 
 # IMU inventory
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - 
-# None
+
+# -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+# Get OpenLog Artemis DEV-16832 --ROS2
+# -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+RUN mkdir -p /home/projects/sensor2_ws/src/imu/artemis_openlog/src
+
+RUN apt-get update
+RUN pip3 install \
+        transforms3d \
+        vpython \
+        wxPython
+
+WORKDIR /home/projects/sensor2_ws/src/imu/artemis_openlog/src
+RUN git clone https://github.com/klintan/ros2_razor_imu.git
+WORKDIR /home/projects/sensor2_ws/src/imu/artemis_openlog
+RUN [\
+    "/bin/bash", \
+    "-c", \
+    "source /opt/ros/foxy/setup.bash && \
+    colcon build && \
+    source install/setup.bash"\
+    ]
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  - - - - - - - - - - - - 
 # GPS inventory
