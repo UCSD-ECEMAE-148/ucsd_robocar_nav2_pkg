@@ -330,7 +330,7 @@ RUN pip3 install \
         wxPython
 
 WORKDIR /home/projects/sensor2_ws/src/imu/artemis_openlog/src
-RUN git clone https://github.com/klintan/ros2_razor_imu.git
+RUN git clone https://github.com/sisaha9/razor_imu_9dof.git
 WORKDIR /home/projects/sensor2_ws/src/imu/artemis_openlog
 RUN [\
     "/bin/bash", \
