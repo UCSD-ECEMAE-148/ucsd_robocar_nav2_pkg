@@ -14,7 +14,7 @@ def generate_launch_description():
     ld = LaunchDescription()
     ros_bridge_execute = ExecuteProcess(
         name='execute_ros_bridge',
-        cmd=['ros2', 'ros1_bridge', 'dynamic_bridge','--bridge-all-topics'],
+        cmd=['ros2', 'run', 'ros1_bridge', 'dynamic_bridge','--bridge-all-topics'],
         output='screen',
         shell='True'
         )
