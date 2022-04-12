@@ -13,7 +13,7 @@ import yaml
 def generate_launch_description():
     ld = LaunchDescription()
     rosbag_execute = ExecuteProcess(
-        name='execute_ros_bridge',
+        name='execute_ros_bag',
         cmd=['ros2', 'bag', 'record','-a'],
         output='screen',
         shell='True'
