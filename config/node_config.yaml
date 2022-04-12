@@ -1,0 +1,27 @@
+# sensors/hardware
+all_components: 1
+
+# camera navigation
+camera_nav_calibration: 0
+camera_nav: 0
+
+# recording data 
+rosbag_launch: 1
+ros_bridge_launch: 0
+
+# lidar navigation
+lidar_navigation_launch: 0
+simple_obstacle_detection_launch: 0
+
+# rviz
+sensor_visualization: 1
+
+# control
+teleop_joy_launch: 0
+pid_launch: 0
+lqr_launch: 0
+lqg_launch: 0
+mpc_launch: 0
+
+# path planner
+path_nav: 0

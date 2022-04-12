@@ -1,0 +1,30 @@
+# 
+# param: ['package', 'launch_file']
+#
+# sensors/hardware
+all_components: ['ucsd_robocar_nav2_pkg', 'all_components.launch.py']
+
+# camera navigation
+camera_nav_calibration: ['ucsd_robocar_lane_detection2_pkg', 'camera_nav_calibration.launch.py']
+camera_nav: ['ucsd_robocar_lane_detection2_pkg', 'camera_nav.launch.py']
+
+# recording/bridging data 
+rosbag_launch: ['ucsd_robocar_nav2_pkg', 'rosbag_launch.launch.py']
+ros_bridge_launch: ['ucsd_robocar_nav2_pkg', 'ros_bridge_launch.launch.py']
+
+# obstacle detection
+simple_obstacle_detection_launch: ['ucsd_robocar_path2_pkg', 'simple_obstacle_detection_launch.launch.py']
+
+# rviz
+sensor_visualization: ['ucsd_robocar_nav2_pkg', 'sensor_visualization.launch.py']
+
+# control
+teleop_joy_launch: ['ucsd_robocar_nav2_pkg', 'teleop_joy_launch.launch.py']
+pid_launch: ['ucsd_robocar_control2_pkg', 'pid_launch.launch.py']
+lqr_launch: ['ucsd_robocar_control2_pkg', 'lqr_launch.launch.py']
+lqg_launch: ['ucsd_robocar_control2_pkg', 'lqg_launch.launch.py']
+mpc_launch: ['ucsd_robocar_control2_pkg', 'mpc_launch.launch.py']
+
+
+# path planner
+path_nav: ['ucsd_robocar_path2_pkg', 'path_launch.launch.py']

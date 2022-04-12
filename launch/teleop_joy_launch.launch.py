@@ -14,19 +14,12 @@ import yaml
 def generate_launch_description():
     some_config = 'joy_teleop.yaml'
     nav_pkg ='ucsd_robocar_nav2_pkg'
-    actuator_pkg ='ucsd_robocar_actuator2_pkg'
-    # all_components_launch = 'all_components.launch.py'
     
     ld = LaunchDescription()
     config = os.path.join(
         get_package_share_directory(nav_pkg),
         'config',
         some_config)
-
-    adafruit_twist_node=Node(
-        package=actuator_pkg,
-        executable='adafruit_twist_node',
-        name='adafruit_twist_node')
 
     joy_node=Node(
         package='joy',
@@ -43,7 +36,7 @@ def generate_launch_description():
         parameters = [config])
 
     # ld.add_action(components_launch)
-    ld.add_action(adafruit_twist_node)
+    ld.add_action(vesc_twist_node)
     ld.add_action(joy_node)
     ld.add_action(joy_teleop_twist_node)
     return ld
