@@ -9,7 +9,7 @@ oakd: 0
 zed: 0
 artemis: 1
 ublox: 0
-vesc: 0
+vesc: 1
 adafruit: 0
 adafruit_servo: 0
 adafruit_continuous_servo: 0

@@ -14,10 +14,10 @@ lidar_navigation_launch: 0
 simple_obstacle_detection_launch: 0
 
 # rviz
-sensor_visualization: 1
+sensor_visualization: 0
 
 # control
-teleop_joy_launch: 0
+teleop_joy_launch: 1
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
