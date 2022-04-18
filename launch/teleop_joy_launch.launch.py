@@ -35,8 +35,6 @@ def generate_launch_description():
         output='screen',
         parameters = [config])
 
-    # ld.add_action(components_launch)
-    ld.add_action(vesc_twist_node)
     ld.add_action(joy_node)
     ld.add_action(joy_teleop_twist_node)
     return ld
