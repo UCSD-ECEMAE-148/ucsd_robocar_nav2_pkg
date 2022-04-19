@@ -35,7 +35,7 @@ Some jetsons may not have this enabled, so if needed please read the steps <a hr
 - Associated package: **ucsd_robocar_nav2_pkg** (This Package)
 - Associated file: **car_config.yaml**
 
-This file contains a list of all the components (sensors/actuators) available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
+This file contains a list of all the components **(sensors/actuators)** available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
 
 
 ex. **car_config.yaml**
@@ -73,7 +73,7 @@ This config corresponds to the following nodes being activated:
 - Associated package: **ucsd_robocar_nav2_pkg** (This Package)
 - Associated file: **node_config.yaml**
 
-Similar to [**car_config**](#car_config), this file contains a list of all the nodes/launch files available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
+Similar to [**car_config**](#car_config), this file contains a list of all the nodes/launch files for various different objectives available for ucsd_robocar framework and acts as a "switch" (1:true, 0:false) to activate the corresponding nodes in this navigation package.
 
 ex. **node_config.yaml**
 ```
@@ -201,7 +201,7 @@ path_nav: ['ucsd_robocar_path2_pkg', 'path_launch.launch.py']
 
 #### **all components**
 
-- Associated package: **ucsd_robocar_nav2_pkg** (This Package)
+- Associated package: **ucsd_robocar_nav2_pkg**
 - Associated file: **all_components.launch.py**
 
 This file will launch all the sensors and actuators specified as **active** in [**car_config**](#car_config)
@@ -210,7 +210,7 @@ This file will launch all the sensors and actuators specified as **active** in [
 
 #### **all nodes**
 
-- Associated package: **ucsd_robocar_nav2_pkg** (This Package)
+- Associated package: **ucsd_robocar_nav2_pkg**
 - Associated file: **all_nodes.launch.py**
 
 This file will launch all the sensors and actuators specified as **active** in [**node_config**](#node_config)
