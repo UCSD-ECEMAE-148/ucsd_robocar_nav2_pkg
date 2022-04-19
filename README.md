@@ -65,22 +65,24 @@ This file contains a list of all the components (sensors/actuators) available fo
 
 ex. **car_config.yaml**
 ```
-sick: 1
+sick: 0
 livox: 0
 bpearl: 0
 rp_lidar: 0
-ld06: 0
-webcam: 1
-intelD455: 0
+ld06: 1
+webcam: 0
+intel: 0
 oakd: 0
 zed: 0
-artemis: 0
-ublox: 1
+artemis: 1
+ublox: 0
 vesc: 1
 adafruit: 0
+adafruit_servo: 0
+adafruit_continuous_servo: 0
 esp32: 0
 stm32: 0
-bldc_sensor: 1
+bldc_sensor: 0
 bldc_no_sensor: 0
 ```
 
@@ -103,33 +105,35 @@ This file is formatted the way it is because it is used to create a dynmically b
 ex. **pkg_locations_ucsd.yaml**
 ```
 # 
-# param: ['package', 'launch_file', 'sensor_type', 'topics_published']
+# param: ['package', 'launch_file']
 #
+# sensors/hardware
+all_components: ['ucsd_robocar_nav2_pkg', 'all_components.launch.py']
 
-# Lidars
-sick : ['ucsd_robocar_sensor2_pkg', 'lidar_sicktim.launch.py','lidar', '/scan']
-livox : ['ucsd_robocar_sensor2_pkg','lidar_livox.launch.py','lidar', '/scan']
-bpearl : ['ucsd_robocar_sensor2_pkg','lidar_bpearl.launch.py','lidar', '/scan']
-rp_lidar : ['ucsd_robocar_sensor2_pkg', 'lidar_rp.launch.py','lidar', '/scan']
-ld06 : ['ucsd_robocar_sensor2_pkg','lidar_ld06.launch.py','lidar', '/scan']
+# camera navigation
+camera_nav_calibration: ['ucsd_robocar_lane_detection2_pkg', 'camera_nav_calibration.launch.py']
+camera_nav: ['ucsd_robocar_lane_detection2_pkg', 'camera_nav.launch.py']
 
-# IMU
-artemis: ['ucsd_robocar_sensor2_pkg', 'razor-pub.launch', 'imu', '/imu']
+# recording/bridging data 
+rosbag_launch: ['ucsd_robocar_nav2_pkg', 'rosbag_launch.launch.py']
+ros_bridge_launch: ['ucsd_robocar_nav2_pkg', 'ros_bridge_launch.launch.py']
 
-# GPS
-ublox: ['ucsd_robocar_sensor2_pkg', 'ublox.launch.py', 'gps','/gps_topic_name']
+# obstacle detection
+simple_obstacle_detection_launch: ['ucsd_robocar_path2_pkg', 'simple_obstacle_detection_launch.launch.py']
 
-# Cameras
-webcam: ['ucsd_robocar_sensor2_pkg', 'camera_webcam.launch.py', 'camera', '/camera/color/image_raw']
-intel455: ['ucsd_robocar_sensor2_pkg', 'camera_intel455.launch.py', 'camera', '/camera/color/image_raw']
+# rviz
+sensor_visualization: ['ucsd_robocar_nav2_pkg', 'sensor_visualization.launch.py']
 
-# Actuators
-vesc_steering: ['ucsd_robocar_actuator2_pkg', 'vesc_steering.launch.py','motor', '/steering']
-vesc_throttle: ['ucsd_robocar_actuator2_pkg', 'vesc_throttle.launch.py','motor', '/throttle']
-adafruit_steering: ['ucsd_robocar_actuator2_pkg', 'adafruit_steering.launch.py','motor', '/steering']
-adafruit_throttle: ['ucsd_robocar_actuator2_pkg', 'adafruit_throttle.launch.py','motor', '/throttle']
-esp32: ['ucsd_robocar_actuator2_pkg', 'esp32.launch.py','motor', '/esp32/throttle']
-stm32: ['ucsd_robocar_actuator2_pkg', 'stm32.launch.py','motor', '/stm32/throttle']
+# control
+manual_joy_control_launch: ['ucsd_robocar_control2_pkg', 'manual_joy_control_launch.launch.py']
+pid_launch: ['ucsd_robocar_control2_pkg', 'pid_launch.launch.py']
+lqr_launch: ['ucsd_robocar_control2_pkg', 'lqr_launch.launch.py']
+lqg_launch: ['ucsd_robocar_control2_pkg', 'lqg_launch.launch.py']
+mpc_launch: ['ucsd_robocar_control2_pkg', 'mpc_launch.launch.py']
+
+
+# path planner
+path_nav: ['ucsd_robocar_path2_pkg', 'path_launch.launch.py']
 
 ```
 
