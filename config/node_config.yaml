@@ -17,7 +17,7 @@ simple_obstacle_detection_launch: 0
 sensor_visualization: 0
 
 # control
-teleop_joy_launch: 1
+manual_joy_control_launch: 1
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
