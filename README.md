@@ -11,11 +11,8 @@
     - [pkg_locations_ucsd](#pkg_locations_ucsd)
     - [node_pkg_locations_ucsd](#node_pkg_locations_ucsd)
   - [**Launch**](#launch)
-    - [all_components](#all_components_launch_py)
-    - [all_nodes](#all_nodes_launch_py)
-  - [**Tools**](#tools)
-    - [ROS2 Guide Book](#ros2-guide-book)
-  - [**Troubleshooting**](#troubleshooting)
+    - [all_components](#all_components)
+    - [all_nodes](#all_nodes)
 
 <div align="center">
 
@@ -111,7 +108,7 @@ This config corresponds to the following nodes being activated:
 
 This file contains a list of all corresponding packages, launch files, sensor type, and desired published topics for all the components (sensors/actuators) available for ucsd_robocar framework. The only parameter that should be changed (if needed) is the ['topics_published'] arguement to suit the needs of the specific problem.
 
-This file is formatted the way it is because it is used to create a dynmically built launch file (more details in the [**all components**](#all_components_launch_py) launch file).
+This file is formatted the way it is because it is used to create a dynmically built launch file (more details in the [**all components**](#all_components) launch file).
 
 ex. **pkg_locations_ucsd.yaml**
 ```
@@ -150,7 +147,7 @@ adafruit_continuous_servo: ['ucsd_robocar_actuator2_pkg', 'adafruit_continuous_s
 
 Similar to [node_pkg_locations_ucsd](#node_pkg_locations_ucsd), this file contains a list of all corresponding packages and the names of the actual launch files available for ucsd_robocar framework.
 
-This file is formatted the way it is because it is used to create a dynmically built launch file (more details in the [**all_nodes**](#all_nodes_launch_py) launch file).
+This file is formatted the way it is because it is used to create a dynmically built launch file (more details in the [**all_nodes**](#all_nodes) launch file).
 
 ex. **node_pkg_locations_ucsd.yaml**
 ```
@@ -192,7 +189,7 @@ path_nav: ['ucsd_robocar_path2_pkg', 'path_launch.launch.py']
 
 </div>
 
-#### **all components**
+#### **all_components**
 
 - Associated package: **ucsd_robocar_nav2_pkg**
 - Associated file: **all_components.launch.py**
@@ -201,40 +198,11 @@ This file will launch all the sensors and actuators specified as **active** in [
 
 `ros2 launch ucsd_robocar_nav2_pkg all_components.launch.py`
 
-#### **all nodes**
+#### **all_nodes**
 
 - Associated package: **ucsd_robocar_nav2_pkg**
 - Associated file: **all_nodes.launch.py**
 
-This file will launch all the sensors and actuators specified as **active** in [**node_config**](#node_config)
+This file will launch all the nodes/launch files specified as **active** in [**node_config**](#node_config)
 
 `ros2 launch ucsd_robocar_nav2_pkg all_nodes.launch.py`
-
-
-<div align="center">
-
-## Tools 
-
-</div>
-
-#### ROS2 Guide Book
-
-For help with using ROS in the terminal and in console scripts, check out this google doc below to see tables of ROS commands and plenty of examples of using ROS in console scripts.
-
-<a href="https://docs.google.com/document/d/1DJgVLnu_vN-IXKD3QrQVF3W-JC6RiQPVugHeFAioB58/edit?usp=sharing" >**ROS2 Guide Book**</a>
-
-
-<div align="center">
-
-## Troubleshooting
-
-</div>
-
-[**ucsd_robocar_lane_detection2_pkg**](#ucsd_robocar_lane_detection2_pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_lane_detection2_pkg/-/tree/master#troubleshooting" >here</a>
-
-[**ucsd_robocar_sensor2_pkg**](#ucsd-robocar-sensor2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_sensor2_pkg#troubleshooting" >here</a>
-
-[**ucsd_robocar_actuator2_pkg**](#ucsd-robocar-actuator2-pkg) : see troubleshooting guide <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_actuator2_pkg#troubleshooting" >here</a>
-
-
-<div align="center">
