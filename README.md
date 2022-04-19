@@ -5,7 +5,6 @@
 <div>
 
 ## Table of Contents
-  - [**Enable X11 forwarding**](#enable-x11-forwarding)
   - [**Config**](#config)
     - [car_config](#car_config)
     - [node_config](#node_config)
@@ -17,12 +16,6 @@
   - [**Tools**](#tools)
     - [ROS2 Guide Book](#ros2-guide-book)
   - [**Troubleshooting**](#troubleshooting)
-
-## **Enable X11 forwarding**
-
-Associated file: **x11_forwarding_steps.txt**
-
-Some jetsons may not have this enabled, so if needed please read the steps <a href="https://gitlab.com/ucsd_robocar2/ucsd_robocar_nav2_pkg/-/blob/master/x11_forwarding_steps.txt" >here</a> to setup X11 forwarding
 
 <div align="center">
 
