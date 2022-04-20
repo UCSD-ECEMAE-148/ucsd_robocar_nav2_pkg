@@ -237,7 +237,7 @@ RUN git clone https://github.com/RoboSense-LiDAR/rslidar_sdk.git && \
 # Get RPLidar --ROS2
 # -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
 WORKDIR /home/projects/sensor2_ws/src/lidars/rplidar/ros2/src
-RUN git clone https://github.com/youngday/rplidar_ros2.git
+RUN git clone https://github.com/CreedyNZ/rplidar_ros2.git
 WORKDIR /home/projects/sensor2_ws/src/lidars/rplidar
 RUN [\
     "/bin/bash", \
