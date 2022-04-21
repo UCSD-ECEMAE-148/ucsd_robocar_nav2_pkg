@@ -19,6 +19,8 @@ simple_obstacle_detection_launch: ['ucsd_robocar_path2_pkg', 'simple_obstacle_de
 sensor_visualization: ['ucsd_robocar_nav2_pkg', 'sensor_visualization.launch.py']
 
 # control
+
+
 manual_joy_control_launch: ['ucsd_robocar_control2_pkg', 'manual_joy_control_launch.launch.py']
 pid_launch: ['ucsd_robocar_control2_pkg', 'pid_launch.launch.py']
 lqr_launch: ['ucsd_robocar_control2_pkg', 'lqr_launch.launch.py']
