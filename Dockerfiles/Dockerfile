@@ -414,10 +414,11 @@ RUN [\
 # Get ucsd_robocar_hub1
 # --------------------------------------------------------------------------------------------------------------------------------------------------
 WORKDIR /home/projects/ros1_ws/src
-RUN git clone https://gitlab.com/ucsd_robocar/ucsd_robocar_hub1.git
+RUN git clone https://gitlab.com/ucsd_robocar/ucsd_robocar_hub1.git && \
+    cd ucsd_robocar_hub1 && \
+    git submodule init && \
+    git submodule update --remote --merge
 WORKDIR /home/projects/ros1_ws
-RUN git submodule update --init --recursive
-RUN git submodule update --remote --merge
 RUN [\
     "/bin/bash", \
     "-c", \
@@ -430,10 +431,11 @@ RUN [\
 # Get ucsd_robocar_hub2
 # --------------------------------------------------------------------------------------------------------------------------------------------------
 WORKDIR /home/projects/ros2_ws/src
-RUN git clone https://gitlab.com/ucsd_robocar2/ucsd_robocar_hub2.git
+RUN git clone https://gitlab.com/ucsd_robocar2/ucsd_robocar_hub2.git && \
+    cd ucsd_robocar_hub2 && \
+    git submodule init && \
+    git submodule update --remote --merge
 WORKDIR /home/projects/ros2_ws
-RUN git submodule update --init --recursive
-RUN git submodule update --remote --merge
 RUN [\
     "/bin/bash", \
     "-c", \
