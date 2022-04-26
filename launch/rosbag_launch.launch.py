@@ -14,7 +14,7 @@ def generate_launch_description():
     ld = LaunchDescription()
     rosbag_execute = ExecuteProcess(
         name='execute_ros_bag',
-        cmd=['ros2', 'bag', 'record','-a'],
+        cmd=['ros2', 'bag', 'record', '-o', 'playground', '/slam_out_pose', '/trajectory'],
         output='screen',
         shell='True'
         )
