@@ -6,7 +6,7 @@ camera_nav_calibration: 0
 camera_nav: 0
 
 # recording data 
-rosbag_launch: 1
+rosbag_launch: 0
 ros_bridge_launch: 0
 
 # TODO: lidar navigation
