@@ -9,7 +9,7 @@ camera_nav: 0
 rosbag_launch: 1
 ros_bridge_launch: 0
 
-# lidar navigation
+# TODO: lidar navigation
 lidar_navigation_launch: 0
 simple_obstacle_detection_launch: 0
 
@@ -23,5 +23,5 @@ lqr_launch: 0
 lqg_launch: 0
 mpc_launch: 0
 
-# path planner
+# TODO: path planner
 path_nav: 0
