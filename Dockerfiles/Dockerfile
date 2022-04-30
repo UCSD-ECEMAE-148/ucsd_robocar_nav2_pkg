@@ -75,7 +75,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-ros1-bridge \
     ros-foxy-realsense2-camera \
     ros-foxy-realsense2-camera-msgs \
-    ros-foxy-realsense2-camera-description \
     ros-foxy-librealsense2 \ 
     ros-foxy-message-filters \
     ros-foxy-image-transport \
@@ -93,6 +92,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Not sure if these are needed...
 #    ros-foxy-rviz2 \
 #    ros-foxy-rviz-common \
+#    ros-foxy-realsense2-camera-description \
 
 # --------------------------------------------------------------------------------------------------------------------------------------------------
 # install ros1 packages
@@ -389,13 +389,14 @@ RUN pip3 install \
 WORKDIR /
 RUN apt-get update
 RUN pip install tornado
-WORKDIR /home/projects/rosboard/src
+WORKDIR /home/projects/rosboard_ws/src
 RUN git clone https://github.com/dheera/rosboard.git
-WORKDIR /home/projects/rosboard
+WORKDIR /home/projects/rosboard_ws
 RUN [\
     "/bin/bash", \
     "-c", \
     "source /opt/ros/foxy/setup.bash && \
+    rosdep update && rosdep install --from-path src --ignore-src -y && \
     colcon build && \
     source install/setup.bash"\
     ]
