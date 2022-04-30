@@ -87,6 +87,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-foxy-ros2bag \
     ros-foxy-rosbag2-converter-default-plugins \
     ros-foxy-rosbag2-storage-default-plugins \
+    ros-foxy-robot-localization \
+    ros-foxy-slam-toolbox \
+    ros-foxy-ackermann-msgs \
+    ros-foxy-serial-driver \
     && rm -rf /var/lib/apt/lists/*
 
 # Not sure if these are needed...
