@@ -19,9 +19,11 @@ ublox: ['ucsd_robocar_sensor2_pkg', 'gps_ublox.launch.py', 'gps','/gps_topic_nam
 webcam: ['ucsd_robocar_sensor2_pkg', 'camera_webcam.launch.py', 'camera', '/camera/color/image_raw']
 intel: ['ucsd_robocar_sensor2_pkg', 'camera_intel.launch.py', 'camera', '/camera/color/image_raw']
 
+# Odometry
+vesc_with_odom: ['ucsd_robocar_actuator2_pkg', 'vesc_odom.launch.py','motor', '/ackermann_drive']
+
 # Actuator
-vesc_twist: ['ucsd_robocar_actuator2_pkg', 'vesc_twist.launch.py','motor', '/cmd_vel']
-vesc_odom: ['ucsd_robocar_actuator2_pkg', 'vesc_odom.launch.py','motor', '/cmd_vel']
+vesc_without_odom: ['ucsd_robocar_actuator2_pkg', 'vesc_twist.launch.py','motor', '/cmd_vel']
 adafruit: ['ucsd_robocar_actuator2_pkg', 'adafruit_twist.launch.py','motor', '/cmd_vel']
 adafruit_servo: ['ucsd_robocar_actuator2_pkg', 'adafruit_servo.launch.py','motor', '/servo']
 adafruit_continuous_servo: ['ucsd_robocar_actuator2_pkg', 'adafruit_continuous_servo.launch.py','motor', '/continuous_servo']
