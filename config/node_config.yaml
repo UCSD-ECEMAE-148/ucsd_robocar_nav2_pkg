@@ -6,7 +6,7 @@ camera_nav_calibration: 0
 camera_nav: 0
 
 # recording data 
-rosbag_launch: 0
+rosbag_launch: 1
 ros_bridge_launch: 0
 
 # TODO: lidar navigation
@@ -17,7 +17,7 @@ simple_obstacle_detection_launch: 0
 sensor_visualization: 1
 
 # control
-manual_joy_control_launch: 0
+manual_joy_control_launch: 1
 f1tenth_vesc_joy_launch: 0
 pid_launch: 0
 lqr_launch: 0
