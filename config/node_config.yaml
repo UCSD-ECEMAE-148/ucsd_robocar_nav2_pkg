@@ -14,13 +14,13 @@ lidar_navigation_launch: 0
 simple_obstacle_detection_launch: 0
 
 # rviz
-sensor_visualization: 0
+sensor_visualization: 1
 
 # control
 manual_joy_control_launch: 0
 f1tenth_vesc_joy_launch: 1
 pid_launch: 0
-lqr_launch: 0
+lqr_launch: 1
 lqg_launch: 0
 mpc_launch: 0
 
