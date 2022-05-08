@@ -12,7 +12,8 @@ camera_nav: ['ucsd_robocar_lane_detection2_pkg', 'camera_nav.launch.py']
 rosbag_launch: ['ucsd_robocar_nav2_pkg', 'rosbag_launch.launch.py']
 ros_bridge_launch: ['ucsd_robocar_nav2_pkg', 'ros_bridge_launch.launch.py']
 
-# obstacle detection
+# Lidar Navigation
+tube_follower_launch: ['ucsd_robocar_path2_pkg', 'tube_follower_launch.launch.py']
 simple_obstacle_detection_launch: ['ucsd_robocar_path2_pkg', 'simple_obstacle_detection_launch.launch.py']
 
 # rviz
