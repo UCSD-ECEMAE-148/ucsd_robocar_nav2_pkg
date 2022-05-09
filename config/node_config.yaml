@@ -10,7 +10,7 @@ rosbag_launch: 0
 ros_bridge_launch: 0
 
 # TODO: lidar navigation
-tube_follower_launch: 1
+tube_follower_launch: 0
 simple_obstacle_detection_launch: 0
 
 # rviz
