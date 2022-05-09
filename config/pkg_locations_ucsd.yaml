@@ -10,7 +10,7 @@ rp_lidar : ['ucsd_robocar_sensor2_pkg', 'lidar_rp.launch.py','lidar', '/scan']
 ld06 : ['ucsd_robocar_sensor2_pkg','lidar_ld06.launch.py','lidar', '/scan']
 
 # IMU
-artemis: ['ucsd_robocar_sensor2_pkg', 'imu_artemis.launch.py', 'imu', '/imu']
+artemis: ['ucsd_robocar_sensor2_pkg', 'imu_artemis.launch.py', 'imu', '/imu_topic']
 
 # GPS
 ublox: ['ucsd_robocar_sensor2_pkg', 'gps_ublox.launch.py', 'gps','/gps_topic_name']
