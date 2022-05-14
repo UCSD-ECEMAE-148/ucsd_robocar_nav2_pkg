@@ -25,6 +25,7 @@ f1tenth_vesc_joy_launch: ['ucsd_robocar_control2_pkg', 'f1tenth_vesc_joy_launch.
 pid_launch: ['ucsd_robocar_control2_pkg', 'pid_launch.launch.py']
 lqr_launch: ['ucsd_robocar_control2_pkg', 'lqr_launch.launch.py']
 lqg_launch: ['ucsd_robocar_control2_pkg', 'lqg_launch.launch.py']
+lqg_w_launch: ['ucsd_robocar_control2_pkg', 'lqg_w_launch.launch.py']
 mpc_launch: ['ucsd_robocar_control2_pkg', 'mpc_launch.launch.py']
 
 
