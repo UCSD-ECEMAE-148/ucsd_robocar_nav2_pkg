@@ -31,3 +31,4 @@ mpc_launch: ['ucsd_robocar_control2_pkg', 'mpc_launch.launch.py']
 # path planner
 path_nav: ['ucsd_robocar_path2_pkg', 'path_provider.launch.py']
 tube_follower_launch: ['ucsd_robocar_path2_pkg', 'tube_follower_launch.launch.py']
+curve_localizer_launch: ['ucsd_robocar_path2_pkg', 'curve_localizer_launch.launch.py']

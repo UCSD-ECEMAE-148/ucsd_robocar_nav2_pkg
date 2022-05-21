@@ -17,7 +17,7 @@ sensor_visualization: 0
 
 # control
 manual_joy_control_launch: 0
-f1tenth_vesc_joy_launch: 0
+f1tenth_vesc_joy_launch: 1
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
@@ -27,3 +27,4 @@ mpc_launch: 0
 # path planner
 path_nav: 0
 tube_follower_launch: 1
+curve_localizer_launch: 0
