@@ -7,7 +7,7 @@ webcam: 0
 intel: 0
 oakd: 0
 zed: 0
-artemis: 1
+artemis: 0
 ublox: 0
 vesc_with_odom: 1
 vesc_without_odom: 0
