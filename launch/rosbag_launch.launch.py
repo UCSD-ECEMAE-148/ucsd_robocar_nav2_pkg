@@ -10,11 +10,13 @@ from launch_ros.actions import PushRosNamespace
 import yaml
 
 
+        # cmd=['ros2', 'bag', 'record', '-o', 'sven_cbf2', '/teleop', '/scan', '/imu_topic', '/odom', '/slam_out_pose'],
+
 def generate_launch_description():
     ld = LaunchDescription()
     rosbag_execute = ExecuteProcess(
         name='execute_ros_bag',
-        cmd=['ros2', 'bag', 'record', '-o', 'sven_cbf2', '/teleop', '/scan', '/imu_topic', '/odom', '/slam_out_pose'],
+        cmd=['ros2', 'bag', 'record', '-o', 'icra_curve', '-a'],
         output='screen',
         shell='True'
         )

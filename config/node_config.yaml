@@ -8,7 +8,7 @@ camera_nav: 0
 
 # recording data 
 rosbag_launch: 0
-ros_bridge_launch: 0
+ros_bridge_launch: 1
 
 # TODO: Obstacle Avoidance
 simple_obstacle_detection_launch: 0
@@ -28,5 +28,5 @@ mpc_launch: 0
 # path planner
 path_nav: 0
 tube_follower_launch: 0
-curve_localizer_launch: 0
+curve_localizer_launch: 1
 
