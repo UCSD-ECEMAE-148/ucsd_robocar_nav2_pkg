@@ -18,11 +18,11 @@ sensor_visualization: 0
 
 # control
 manual_joy_control_launch: 0
-f1tenth_vesc_joy_launch: 1
+f1tenth_vesc_joy_launch: 0
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
-lqg_w_launch: 
+lqg_w_launch: 1
 mpc_launch: 0
 
 # path planner
