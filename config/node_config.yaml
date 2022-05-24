@@ -3,7 +3,7 @@ all_components: 1
 simulator: 0
 
 # camera navigation
-camera_nav_calibration: 0
+camera_nav_calibration: 1
 camera_nav: 0
 
 # recording data 
@@ -18,7 +18,7 @@ sensor_visualization: 0
 
 # control
 manual_joy_control_launch: 0
-f1tenth_vesc_joy_launch: 1
+f1tenth_vesc_joy_launch: 0
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
