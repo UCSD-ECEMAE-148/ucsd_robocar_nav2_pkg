@@ -2,9 +2,9 @@ sick: 0
 livox: 0
 bpearl: 0
 rp_lidar: 0
-ld06: 1
+ld06: 0
 webcam: 0
-intel: 0
+intel: 1
 oakd: 0
 zed: 0
 artemis: 0
