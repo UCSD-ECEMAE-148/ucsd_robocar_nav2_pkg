@@ -4,7 +4,7 @@ simulator: 0
 
 # camera navigation
 camera_nav_calibration: 0
-camera_nav: 0
+camera_nav: 1
 
 # recording data 
 rosbag_launch: 1
@@ -18,11 +18,15 @@ sensor_visualization: 0
 
 # control
 manual_joy_control_launch: 0
-f1tenth_vesc_joy_launch: 1
+f1tenth_vesc_joy_launch: 0
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
+<<<<<<< HEAD
 lqg_w_launch: 1
+=======
+lqg_w_launch: 
+>>>>>>> 9d46c32b72b93ab3b5087264afbfb5067b4e109b
 mpc_launch: 0
 
 # path planner
