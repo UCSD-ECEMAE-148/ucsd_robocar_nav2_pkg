@@ -22,11 +22,7 @@ f1tenth_vesc_joy_launch: 0
 pid_launch: 0
 lqr_launch: 0
 lqg_launch: 0
-<<<<<<< HEAD
 lqg_w_launch: 1
-=======
-lqg_w_launch: 
->>>>>>> 9d46c32b72b93ab3b5087264afbfb5067b4e109b
 mpc_launch: 0
 
 # path planner
