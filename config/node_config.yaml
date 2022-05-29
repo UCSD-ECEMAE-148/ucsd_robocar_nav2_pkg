@@ -8,7 +8,6 @@ camera_nav: 1
 
 # recording data 
 rosbag_launch: 1
-ros_bridge_launch: 0
 
 # TODO: Obstacle Avoidance
 simple_obstacle_detection_launch: 0
