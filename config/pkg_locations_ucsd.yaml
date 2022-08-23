@@ -18,6 +18,7 @@ ublox: ['ucsd_robocar_sensor2_pkg', 'gps_ublox.launch.py', 'gps','/gps_topic_nam
 # Cameras
 webcam: ['ucsd_robocar_sensor2_pkg', 'camera_webcam.launch.py', 'camera', '/camera/color/image_raw']
 intel: ['ucsd_robocar_sensor2_pkg', 'camera_intel.launch.py', 'camera', '/camera/color/image_raw']
+oakd: ['ucsd_robocar_sensor2_pkg', 'camera_oakd.launch.py', 'camera', '/camera/color/image_raw']
 
 # Odometry
 vesc_with_odom: ['ucsd_robocar_actuator2_pkg', 'vesc_odom.launch.py','motor', '/ackermann_drive']
