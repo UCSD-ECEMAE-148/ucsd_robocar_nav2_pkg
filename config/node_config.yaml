@@ -29,3 +29,8 @@ path_nav: 0
 tube_follower_launch: 1
 curve_localizer_launch: 0
 
+# Basics
+sub_camera_launch: 0
+sub_lidar_launch: 0
+subpub_camera_actuator_launch: 0
+subpub_lidar_actuator_launch: 0

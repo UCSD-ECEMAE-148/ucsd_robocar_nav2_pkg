@@ -33,3 +33,9 @@ mpc_launch: ['ucsd_robocar_control2_pkg', 'mpc_launch.launch.py']
 path_nav: ['ucsd_robocar_path2_pkg', 'path_provider.launch.py']
 tube_follower_launch: ['ucsd_robocar_path2_pkg', 'tube_follower_launch.launch.py']
 curve_localizer_launch: ['ucsd_robocar_path2_pkg', 'curve_localizer_launch.launch.py']
+
+# Basics
+sub_camera_launch: ['ucsd_robocar_basics2_pkg', 'sub_camera_launch.launch.py']
+sub_lidar_launch: ['ucsd_robocar_basics2_pkg', 'sub_lidar_launch.launch.py']
+subpub_camera_actuator_launch: ['ucsd_robocar_basics2_pkg', 'subpub_camera_actuator_launch.launch.py']
+subpub_lidar_actuator_launch: ['ucsd_robocar_basics2_pkg', 'subpub_lidar_actuator_launch.launch.py']
