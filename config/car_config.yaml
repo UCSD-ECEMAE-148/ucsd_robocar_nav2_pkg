@@ -5,7 +5,7 @@ rp_lidar: 0
 ld06: 0
 webcam: 0
 intel: 0
-oakd: 1
+oakd: 0
 zed: 0
 artemis: 0
 ublox: 0
