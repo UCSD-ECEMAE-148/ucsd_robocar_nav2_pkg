@@ -1,4 +1,7 @@
-# sensors/hardware
+# 
+# param: 1-on, 0-off
+#
+# sensors/hardware/simulator
 all_components: 0
 simulator: 0
 
