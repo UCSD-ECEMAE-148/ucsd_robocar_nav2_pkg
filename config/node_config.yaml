@@ -2,7 +2,7 @@
 # param: 1-on, 0-off
 #
 # sensors/hardware/simulator
-all_components: 0
+all_components: 1
 simulator: 0
 
 # camera navigation
@@ -10,7 +10,7 @@ camera_nav_calibration: 0
 camera_nav: 0
 
 # recording data 
-rosbag_launch: 0
+rosbag_launch: 1
 
 # TODO: Obstacle Avoidance
 simple_obstacle_detection_launch: 0
@@ -20,7 +20,7 @@ sensor_visualization: 0
 
 # control
 manual_joy_control_launch: 0
-f1tenth_vesc_joy_launch: 0
+f1tenth_vesc_joy_launch: 1
 pid_e_launch: 0
 pid_llh_launch: 0
 pid_servo_launch: 0

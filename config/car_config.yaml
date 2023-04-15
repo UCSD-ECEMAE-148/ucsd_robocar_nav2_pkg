@@ -8,7 +8,8 @@ intel: 0
 oakd: 0
 zed: 0
 artemis: 0
-ublox: 1
+ublox: 0
+nmea: 1
 vesc_with_odom: 0
 vesc_without_odom: 0
 adafruit: 0
