@@ -7,4 +7,3 @@ rosbag_file_type: "mcap"
 # name of topics to record
 topics: 
   - "/fix"
-  - "/capra/robot/geo_odometry"
