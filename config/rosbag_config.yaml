@@ -1,0 +1,10 @@
+# name of output rosbag
+rosbag_name: "test_bag"
+
+# output rosbag file type (options: mcap, sqlite)
+rosbag_file_type: "mcap"
+
+# name of topics to record
+topics: 
+  - "/fix"
+  - "/capra/robot/geo_odometry"

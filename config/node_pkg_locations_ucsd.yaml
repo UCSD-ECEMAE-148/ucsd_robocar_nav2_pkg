@@ -27,9 +27,12 @@ lqr_launch: ['ucsd_robocar_control2_pkg', 'lqr_launch.launch.py']
 lqg_launch: ['ucsd_robocar_control2_pkg', 'lqg_launch.launch.py']
 lqg_w_launch: ['ucsd_robocar_control2_pkg', 'lqg_w_launch.launch.py']
 mpc_launch: ['ucsd_robocar_control2_pkg', 'mpc_launch.launch.py']
+pid_gps_launch: ['ucsd_robocar_control2_pkg', 'pid_gps_launch.launch.py']
+pid_gps_calibration_launch: ['ucsd_robocar_control2_pkg', 'pid_gps_calibration_launch.launch.py']
 
 
 # path planner
 path_nav: ['ucsd_robocar_path2_pkg', 'path_provider.launch.py']
 tube_follower_launch: ['ucsd_robocar_path2_pkg', 'tube_follower_launch.launch.py']
 curve_localizer_launch: ['ucsd_robocar_path2_pkg', 'curve_localizer_launch.launch.py']
+gps_nav_launch: ['ucsd_robocar_path2_pkg', 'gps_nav_launch.launch.py']
