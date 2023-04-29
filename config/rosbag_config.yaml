@@ -1,5 +1,5 @@
 # name of output rosbag
-rosbag_name: "test_bag"
+rosbag_name: "ebu2_courtyard"
 
 # output rosbag file type (options: mcap, sqlite)
 rosbag_file_type: "mcap"
