@@ -6,11 +6,11 @@ all_components: 1
 simulator: 0
 
 # camera navigation
-camera_nav_calibration: 0
+camera_nav_calibration: 1
 camera_nav: 0
 
 # recording data 
-rosbag_launch: 1
+rosbag_launch: 0
 
 # TODO: Obstacle Avoidance
 simple_obstacle_detection_launch: 0
@@ -35,7 +35,7 @@ pid_gps_launch: 0
 path_nav_launch: 0
 tube_follower_launch: 0
 curve_localizer_launch: 0
-gps_nav_launch: 1
+gps_nav_launch: 0
 
 # Basics
 sub_camera_launch: 0
